@@ -1,0 +1,47 @@
+{
+  "name": "IP777 跨境网络笔记",
+  "brand": "ip777.work",
+  "tagline": "选型 · 场景 · 运维排坑",
+  "hero_title": "住宅 IP 与多账号环境，<br>讲人话的实战笔记",
+  "hero_title_plain": "住宅 IP 与多账号环境实战笔记",
+  "description": "写给跨境电商和海外运营新手的住宅 IP 笔记：静态/动态怎么选、多账号怎么隔离、指纹浏览器怎么配、出问题先查哪。每篇只讲能直接照做的结论。",
+  "footer_desc": "海外住宅 IP 的选型、配置与排坑笔记。内容为经验分享，具体方案请以顾问确认为准。",
+  "disclaimer": "本站为技术经验分享，不构成任何收益或效果承诺",
+  "author": "IP777 顾问团队",
+  "lang": "zh-CN",
+  "url": "https://pages.ip777.work",
+  "base": "",
+  "cname": "pages.ip777.work",
+  "categories": [
+    {
+      "slug": "guide",
+      "name": "选型指南",
+      "intro": "静态还是动态、ISP 还是机房、纯净度怎么看——先把概念和选择标准讲清楚，再花钱。"
+    },
+    {
+      "slug": "scenario",
+      "name": "场景方案",
+      "intro": "亚马逊、TikTok 小店、多店铺矩阵，按真实业务场景拆解 IP 与环境的搭配。"
+    },
+    {
+      "slug": "ops",
+      "name": "运维排坑",
+      "intro": "验证码、限流、环境配置踩坑，出问题时按顺序排查，少走弯路。"
+    }
+  ],
+  "contact": {
+    "wechat": "ip110kj",
+    "qq": "3476179",
+    "hours": "9:00 - 23:00"
+  },
+  "cta": {
+    "url": "https://ip777.work/",
+    "label": "去看 ip777.work 的方案与报价",
+    "utm": {
+      "utm_source": "pages",
+      "utm_medium": "article_cta",
+      "utm_campaign": "ip777"
+    }
+  },
+  "org_url": "https://ip777.work"
+}

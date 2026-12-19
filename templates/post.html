@@ -1,0 +1,32 @@
+<nav class="crumbs" aria-label="面包屑">
+  <div class="wrap">
+    <a href="{{BASE}}/">首页</a><i>/</i><a href="{{BASE}}/c/{{CAT_SLUG}}/">{{CAT_NAME}}</a><i>/</i><span>{{TITLE}}</span>
+  </div>
+</nav>
+
+<article class="post">
+  <div class="wrap post-wrap">
+    <header class="post-hd">
+      <span class="pill">{{CAT_NAME}}</span>
+      <h1>{{TITLE}}</h1>
+      <div class="post-meta">
+        <span>更新于 {{UPDATED}}</span>
+        <span>约 {{READ}} 分钟读完</span>
+      </div>
+      <div class="tags">{{TAGS}}</div>
+    </header>
+
+    <div class="prose">{{BODY}}</div>
+
+    {{FAQ}}
+
+    <section class="related">
+      <h2>相关阅读</h2>
+      <div class="cards">{{RELATED}}</div>
+    </section>
+
+    {{PN}}
+  </div>
+</article>
+
+{{CONTACT}}

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>亚马逊多店铺防关联：IP 只是第一层 — IP777 跨境网络笔记</title>
+<meta name="description" content="亚马逊防关联看的是整条链路：网络出口、浏览器环境、账号资料、运营习惯。逐层拆开讲清楚，文末附一份可直接照着做的自查清单。" />
+<link rel="canonical" href="https://pages.ip777.work/p/amazon-multi-store-anti-association/" />
+<meta name="robots" content="index,follow" />
+<meta name="theme-color" content="#1E5AFF" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="IP777 跨境网络笔记" />
+<meta property="og:title" content="亚马逊多店铺防关联：IP 只是第一层 — IP777 跨境网络笔记" />
+<meta property="og:description" content="亚马逊防关联看的是整条链路：网络出口、浏览器环境、账号资料、运营习惯。逐层拆开讲清楚，文末附一份可直接照着做的自查清单。" />
+<meta property="og:url" content="https://pages.ip777.work/p/amazon-multi-store-anti-association/" />
+<meta property="og:locale" content="zh_CN" />
+<meta name="twitter:card" content="summary" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231E5AFF'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.9'%3E%3Ccircle cx='16' cy='16' r='8.4'/%3E%3Cpath d='M7.6 16h16.8'/%3E%3Cellipse cx='16' cy='16' rx='3.9' ry='8.4'/%3E%3C/g%3E%3C/svg%3E" />
+<link rel="alternate" type="application/rss+xml" title="IP777 跨境网络笔记" href="/feed.xml" />
+<link rel="stylesheet" href="/assets/style.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "亚马逊多店铺防关联：IP 只是第一层", "description": "亚马逊防关联看的是整条链路：网络出口、浏览器环境、账号资料、运营习惯。逐层拆开讲清楚，文末附一份可直接照着做的自查清单。", "inLanguage": "zh-CN", "datePublished": "2026-12-12", "dateModified": "2026-12-16", "author": {"@type": "Organization", "name": "IP777 顾问团队", "url": "https://ip777.work"}, "publisher": {"@type": "Organization", "name": "ip777.work", "url": "https://ip777.work"}, "mainEntityOfPage": "https://pages.ip777.work/p/amazon-multi-store-anti-association/", "keywords": "亚马逊,防关联,多店铺"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://pages.ip777.work/"}, {"@type": "ListItem", "position": 2, "name": "场景方案", "item": "https://pages.ip777.work/c/scenario/"}, {"@type": "ListItem", "position": 3, "name": "亚马逊多店铺防关联：IP 只是第一层", "item": "https://pages.ip777.work/p/amazon-multi-store-anti-association/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "新店铺该买静态 IP 还是动态 IP？", "acceptedAnswer": {"@type": "Answer", "text": "主账号建议静态住宅 IP，固定出口更省心；前期的选品调研、看竞品可以用动态 IP。"}}, {"@type": "Question", "name": "一条 IP 只登一个店就够了吗？", "acceptedAnswer": {"@type": "Answer", "text": "IP 独立只是第一层，浏览器环境、邮箱、收款也得跟着独立，否则照样关联。"}}, {"@type": "Question", "name": "环境建好后能改吗？", "acceptedAnswer": {"@type": "Answer", "text": "尽量别改。固定环境比频繁变动更接近真实用户，要换环境就整套重建。"}}]}, {"@type": "Organization", "name": "ip777.work", "url": "https://ip777.work", "description": "写给跨境电商和海外运营新手的住宅 IP 笔记：静态/动态怎么选、多账号怎么隔离、指纹浏览器怎么配、出问题先查哪。每篇只讲能直接照做的结论。"}]}</script>
+</head>
+<body>
+
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="hd">
+  <div class="wrap hd-row">
+    <a class="logo" href="/" aria-label="IP777 跨境网络笔记 首页">
+      <span class="logo-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.6" stroke="#fff" stroke-width="1.8"/><path d="M3.4 12h17.2" stroke="#fff" stroke-width="1.8"/><ellipse cx="12" cy="12" rx="4" ry="8.6" stroke="#fff" stroke-width="1.8"/></svg>
+      </span>
+      <span class="logo-txt"><b>IP777 跨境网络笔记</b><small>ip777.work</small></span>
+    </a>
+    <nav class="nav" aria-label="分类导航"><a href="/c/guide/">选型指南</a><a href="/c/scenario/">场景方案</a><a href="/c/ops/">运维排坑</a></nav>
+    <a class="btn btn-cta" href="#contact">免费咨询</a>
+  </div>
+</header>
+
+<main id="main">
+<nav class="crumbs" aria-label="面包屑">
+  <div class="wrap">
+    <a href="/">首页</a><i>/</i><a href="/c/scenario/">场景方案</a><i>/</i><span>亚马逊多店铺防关联：IP 只是第一层</span>
+  </div>
+</nav>
+
+<article class="post">
+  <div class="wrap post-wrap">
+    <header class="post-hd">
+      <span class="pill">场景方案</span>
+      <h1>亚马逊多店铺防关联：IP 只是第一层</h1>
+      <div class="post-meta">
+        <span>更新于 2026-12-16</span>
+        <span>约 2 分钟读完</span>
+      </div>
+      <div class="tags"><span class="tag">#亚马逊</span><span class="tag">#防关联</span><span class="tag">#多店铺</span></div>
+    </header>
+
+    <div class="prose"><h2>亚马逊关联判定，看的是一整套东西</h2>
+<p>很多卖家以为换条 IP 就万事大吉，实际上平台会交叉比对：网络出口、设备指纹、注册资料、收款账户、物流信息、产品相似度，甚至客服话术。</p>
+<p>任何一层重合，都可能被牵连。</p>
+<h2>第一层：网络出口</h2>
+<ul>
+<li>一个店铺一条独立静态住宅 IP，地区跟站点一致。</li>
+<li>不要用机房 IP、公共节点、共享 VPN。</li>
+<li>同一条 IP 下不要登个人号、买家号和其他店铺。</li>
+</ul>
+<h2>第二层：浏览器环境</h2>
+<ul>
+<li>指纹浏览器给每个店铺单独建环境：时区、语言、字体、分辨率、WebGL 都要是独立组合。</li>
+<li>环境建好就别乱改，改环境比换 IP 更危险。</li>
+<li>不要同一个浏览器切来切去，切换时 Cookie 会串。</li>
+</ul>
+<h2>第三层：账号资料</h2>
+<ul>
+<li>注册邮箱、手机号、信用卡、收款账户互相独立。</li>
+<li>不同店铺不要用同一个人的证件反复注册。</li>
+<li>品牌备案、商标信息也要提前分开规划。</li>
+</ul>
+<h2>第四层：运营习惯</h2>
+<ul>
+<li>不同店铺的上货节奏、客服回复模板、定价策略要有差异。</li>
+<li>物流单号不要交叉使用。</li>
+<li>新店不要一上来就铺几千个 SKU，动作太整齐也会被标记。</li>
+</ul>
+<h2>自查清单</h2>
+<ul>
+<li>每个店铺是否有独立的 IP、环境、邮箱、收款？</li>
+<li>登录不同店铺前是否切换了完整环境？</li>
+<li>最近有没有在一个环境里登过两个店？</li>
+<li>退货地址、物流商是否重合？</li>
+</ul>
+<h2>小结</h2>
+<p>防关联没有“一招鲜”，<strong>IP 只是入场券</strong>。网络、环境、资料、行为四层都守住了，店铺才能长期稳。</p></div>
+
+    <section class="faq-sec"><h2>常见问题</h2><details class="faq"><summary>新店铺该买静态 IP 还是动态 IP？</summary><p>主账号建议静态住宅 IP，固定出口更省心；前期的选品调研、看竞品可以用动态 IP。</p></details><details class="faq"><summary>一条 IP 只登一个店就够了吗？</summary><p>IP 独立只是第一层，浏览器环境、邮箱、收款也得跟着独立，否则照样关联。</p></details><details class="faq"><summary>环境建好后能改吗？</summary><p>尽量别改。固定环境比频繁变动更接近真实用户，要换环境就整套重建。</p></details></section>
+
+    <section class="related">
+      <h2>相关阅读</h2>
+      <div class="cards"><article class="card"><a href="/p/browser-fingerprint-pitfalls/"><span class="card-cat">运维排坑</span><h3>指纹浏览器配置里最常见的 4 个坑</h3><p>时区对不上 IP、WebRTC 漏真实地址、Cookie 串号、环境乱改——四条全中的人不少。</p><span class="card-meta">2026-12-16 · 约 2 分钟</span></a></article><article class="card"><a href="/p/tiktok-shop-multi-account-ip/"><span class="card-cat">场景方案</span><h3>TikTok 小店多账号运营，IP 隔离怎么做</h3><p>一个账号、一套独立环境、一条固定住宅 IP。三条做到，剩下的才是内容和运营。</p><span class="card-meta">2026-12-10 · 约 2 分钟</span></a></article><article class="card"><a href="/p/diagnose-ip-or-environment/"><span class="card-cat">运维排坑</span><h3>账号老出验证码，先别急着换 IP</h3><p>换 IP 之前先做三步判断，多半能省下一条 IP 的钱。</p><span class="card-meta">2026-12-18 · 约 2 分钟</span></a></article></div>
+    </section>
+
+    <nav class="pn"><a class="pn-a" href="/p/tiktok-shop-multi-account-ip/"><small>上一篇</small><b>TikTok 小店多账号运营，IP 隔离怎么做</b></a><span></span></nav>
+  </div>
+</article>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="contact-card">
+      <div class="contact-l">
+        <span class="badge-light"><i></i>先出方案，再谈价格</span>
+        <h2>有具体场景？直接找顾问</h2>
+        <p>把用途、地区和预算说一下，先给你一套能落地的方案，确认后再下单。</p>
+        <div class="cc-row">
+          <button class="cc" type="button" data-copy="ip110kj" aria-label="复制微信号 ip110kj">
+            <i class="dot wx"></i>
+            <span class="lb"><small>微信号</small><b>ip110kj</b></span>
+            <span class="cp">复制</span>
+          </button>
+          <button class="cc" type="button" data-copy="3476179" aria-label="复制 QQ 号 3476179">
+            <i class="dot qq"></i>
+            <span class="lb"><small>QQ 号</small><b>3476179</b></span>
+            <span class="cp">复制</span>
+          </button>
+        </div>
+        <a class="btn btn-light" href="https://ip777.work/?utm_source=pages&amp;utm_medium=article_cta&amp;utm_campaign=ip777&amp;utm_content=amazon-multi-store-anti-association" target="_blank" rel="noopener nofollow">去看 ip777.work 的方案与报价</a>
+        <p class="contact-note">服务时间 9:00 - 23:00 · 一般 10 分钟内回复</p>
+      </div>
+      <div class="contact-r">
+        <div class="qr-card">
+          <img src="/assets/wechat-qr.png" alt="顾问微信二维码（微信号 ip110kj）" width="440" height="440" loading="lazy" decoding="async" />
+          <b>微信扫码，直接对话</b>
+          <span>微信号 ip110kj · QQ 3476179</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+</main>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft-top">
+      <div class="ft-brand">
+        <b>IP777 跨境网络笔记</b>
+        <p>海外住宅 IP 的选型、配置与排坑笔记。内容为经验分享，具体方案请以顾问确认为准。</p>
+      </div>
+      <div class="ft-col">
+        <h5>分类</h5>
+        <a href="/c/guide/">选型指南</a><a href="/c/scenario/">场景方案</a><a href="/c/ops/">运维排坑</a>
+      </div>
+      <div class="ft-col">
+        <h5>联系顾问</h5>
+        <span>微信：ip110kj</span>
+        <span>QQ：3476179</span>
+        <span>服务时间：9:00 - 23:00</span>
+      </div>
+    </div>
+    <hr />
+    <div class="ft-bot">
+      <span>© 2026 IP777 跨境网络笔记 · ip777.work</span>
+      <span>本站为技术经验分享，不构成任何收益或效果承诺</span>
+    </div>
+  </div>
+</footer>
+
+<div class="bar"><span>有场景问题？微信 <b>ip110kj</b></span><a href="#contact" class="bar-btn">咨询顾问</a></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>
