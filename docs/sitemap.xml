@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://pages.ip777.work/</loc><priority>1.0</priority></url>
-<url><loc>https://pages.ip777.work/c/guide/</loc><priority>0.7</priority></url>
-<url><loc>https://pages.ip777.work/c/scenario/</loc><priority>0.7</priority></url>
-<url><loc>https://pages.ip777.work/c/ops/</loc><priority>0.7</priority></url>
-<url><loc>https://pages.ip777.work/p/diagnose-ip-or-environment/</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
-<url><loc>https://pages.ip777.work/p/browser-fingerprint-pitfalls/</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
-<url><loc>https://pages.ip777.work/p/residential-ip-purity-check/</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
-<url><loc>https://pages.ip777.work/p/amazon-multi-store-anti-association/</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
-<url><loc>https://pages.ip777.work/p/tiktok-shop-multi-account-ip/</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
-<url><loc>https://pages.ip777.work/p/static-vs-dynamic-residential-ip/</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
+<url><loc>https://ip777.work/notes/</loc><priority>1.0</priority></url>
+<url><loc>https://ip777.work/notes/c/guide/</loc><priority>0.7</priority></url>
+<url><loc>https://ip777.work/notes/c/scenario/</loc><priority>0.7</priority></url>
+<url><loc>https://ip777.work/notes/c/ops/</loc><priority>0.7</priority></url>
+<url><loc>https://ip777.work/notes/p/diagnose-ip-or-environment/</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
+<url><loc>https://ip777.work/notes/p/browser-fingerprint-pitfalls/</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
+<url><loc>https://ip777.work/notes/p/residential-ip-purity-check/</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
+<url><loc>https://ip777.work/notes/p/amazon-multi-store-anti-association/</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
+<url><loc>https://ip777.work/notes/p/tiktok-shop-multi-account-ip/</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
+<url><loc>https://ip777.work/notes/p/static-vs-dynamic-residential-ip/</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
 </urlset>

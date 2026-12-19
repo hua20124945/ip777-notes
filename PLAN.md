@@ -1,6 +1,6 @@
 # ip777-pages 发布规划
 
-> 适用：GitHub Pages 内容站 `pages.ip777.work`，作为 ip777.work 的引流内容层。
+> 适用：内容站 **https://ip777.work/notes/**（2026-12-19 起，GitHub Pages 自定义域 `pages.ip777.work` 国内被 SNI 阻断，已停用），作为 ip777.work 的引流内容层。
 > 更新：2026-12-19
 
 ---
@@ -47,8 +47,8 @@
 
 - 文章 `date` 晚于今天 → 构建时自动跳过（终端有提示），不进首页、分类页、sitemap、feed
 - 本地看全部：`python build.py --all`；指定基准日：`python build.py --today 2026-12-30`
-- `pages.yml` 已加 `cron: "0 1 * * *"`（UTC 01:00 = 北京 09:00），到日期自动构建部署，不用手工推
-- 注意：GitHub Actions 的 `schedule` 只在默认分支生效；仓库长期 60 天无提交，cron 会被 GitHub 暂停，手动 `workflow_dispatch` 一次即恢复
+- 上线方式：**`python deploy_notes.py`**（build --strict → 上传到 `189.24.64.225:/var/www/ip777.work/notes/`）；到日期跑一次，到期文章就上线。Windows 计划任务想自动可以加一条每日 09:00 执行 `deploy_notes.py` 的任务
+- GitHub 仓库 `hua20124945/ip777-pages` 只当源码/版本备份，GitHub Pages 已关闭，`pages.ip777.work` 的 CNAME 可删
 - 已发布文章的 `related` 不要指向未到期文章（构建时会自动回退到同分类推荐）
 
 ---
@@ -91,9 +91,9 @@
 
 **必填（否则站点跑不起来）**
 
-1. GitHub 用户名 = `hua20124945`（已确认，站点仓库建议 `ip777-pages`）；还差一个 PAT 就能用 `python publish.py --user hua20124945 --token <PAT> --domain pages.ip777.work` 一步到位（2026-12-19 17:56 查：账号下只有 awesome-chatgpt-prompts-zh / hua1125，仓库还没建）
-2. ~~DNS~~ 已通：NS 已切 Cloudflare（brenna/rodney），`pages.ip777.work` CNAME → `hua20124945.github.io` → GitHub Pages IP；apex/www A → `189.24.64.225`（灰云更稳，橙云则 SSL 模式要 Full (strict)）
-3. 仓库设为 Public（免费账号私有仓库开 Pages 要付费）；Pages Source 用 main / docs
+1. ~~GitHub 仓库~~ 已建并推送：`hua20124945/ip777-pages`（Public，main / docs），GitHub Pages 曾开启并签好证书（2027-03-19 到期）
+2. ~~DNS~~ 已通：NS 在 Cloudflare（brenna/rodney），apex/www A → `189.24.64.225`；`pages` CNAME → `hua20124945.github.io`（已无用，可删）
+3. **待办：把 PAT（ghp_…）在 GitHub 设置里 Revoke**（发布用完就撤）；以后 `git push` 用新的或用 SSH key
 
 **建议补**
 
@@ -107,11 +107,11 @@
 
 ## 八、注意事项（红线）
 
-- **GitHub Pages 只做内容 + 导流**：不下单、不收款、不登录、不收集表单；交易留在 ip777.work
+- **内容站只做内容 + 导流**：不下单、不收款、不登录、不收集表单；交易留在 ip777.work。主站 `ip777.work/notes/` 与主域同机，nginx 已加 `location /notes/`（404 走 `/notes/404.html`）
 - **不做站群、不多账号**：多账号违反 GitHub 条款；批量雷同页会被 Google 判 doorway / spam
 - **不搬运、不堆关键词、不写极限词**（"最稳/100%/包过"）、不承诺收益
 - **不出现"翻墙/科学上网/梯子"**：只讲跨境电商与账号环境；写"降低关联概率"而非"防封"
 - **不教具体绕过平台风控的操作**：排查、选型、环境一致性可以写；伪造身份、批量注册不写
 - 新文章写完必须 `python build.py --strict` 通过再推
-- 域名安全：DNS 在聚名（julydns）；若迁移到 Cloudflare，先灰云签证书再考虑橙云；HSTS 别乱开 preload
-- 仓库 60 天无提交 Actions 定时会自动暂停，重新触达一次即可
+- 域名安全：NS 已在 Cloudflare；橙云时 SSL/TLS 模式必须 Full (strict)（源站有 LE 证书）；HSTS 别乱开 preload
+- 主站 SNI 已实测可用（`ip777.work` → 189.24.64.225）；`pages.ip777.work` → GitHub Pages IP 的 TLS 握手被阻断（换任何 *.ip777.work SNI 都断），别再绑回去

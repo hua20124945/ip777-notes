@@ -9,9 +9,9 @@
   "disclaimer": "本站为技术经验分享，不构成任何收益或效果承诺",
   "author": "IP777 顾问团队",
   "lang": "zh-CN",
-  "url": "https://pages.ip777.work",
-  "base": "",
-  "cname": "pages.ip777.work",
+  "url": "https://ip777.work",
+  "base": "/notes",
+  "cname": "",
   "categories": [
     {
       "slug": "guide",

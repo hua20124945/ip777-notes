@@ -5,20 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>运维排坑 — IP777 跨境网络笔记</title>
 <meta name="description" content="验证码、限流、环境配置踩坑，出问题时按顺序排查，少走弯路。" />
-<link rel="canonical" href="https://pages.ip777.work/c/ops/" />
+<link rel="canonical" href="https://ip777.work/notes/c/ops/" />
 <meta name="robots" content="index,follow" />
 <meta name="theme-color" content="#1E5AFF" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="IP777 跨境网络笔记" />
 <meta property="og:title" content="运维排坑 — IP777 跨境网络笔记" />
 <meta property="og:description" content="验证码、限流、环境配置踩坑，出问题时按顺序排查，少走弯路。" />
-<meta property="og:url" content="https://pages.ip777.work/c/ops/" />
+<meta property="og:url" content="https://ip777.work/notes/c/ops/" />
 <meta property="og:locale" content="zh_CN" />
 <meta name="twitter:card" content="summary" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231E5AFF'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.9'%3E%3Ccircle cx='16' cy='16' r='8.4'/%3E%3Cpath d='M7.6 16h16.8'/%3E%3Cellipse cx='16' cy='16' rx='3.9' ry='8.4'/%3E%3C/g%3E%3C/svg%3E" />
-<link rel="alternate" type="application/rss+xml" title="IP777 跨境网络笔记" href="/feed.xml" />
-<link rel="stylesheet" href="/assets/style.css" />
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "name": "运维排坑", "description": "验证码、限流、环境配置踩坑，出问题时按顺序排查，少走弯路。", "url": "https://pages.ip777.work/c/ops/", "isPartOf": {"@type": "WebSite", "url": "https://pages.ip777.work/"}}, {"@type": "Organization", "name": "ip777.work", "url": "https://ip777.work", "description": "写给跨境电商和海外运营新手的住宅 IP 笔记：静态/动态怎么选、多账号怎么隔离、指纹浏览器怎么配、出问题先查哪。每篇只讲能直接照做的结论。"}]}</script>
+<link rel="alternate" type="application/rss+xml" title="IP777 跨境网络笔记" href="/notes/feed.xml" />
+<link rel="stylesheet" href="/notes/assets/style.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "name": "运维排坑", "description": "验证码、限流、环境配置踩坑，出问题时按顺序排查，少走弯路。", "url": "https://ip777.work/notes/c/ops/", "isPartOf": {"@type": "WebSite", "url": "https://ip777.work/notes/"}}, {"@type": "Organization", "name": "ip777.work", "url": "https://ip777.work", "description": "写给跨境电商和海外运营新手的住宅 IP 笔记：静态/动态怎么选、多账号怎么隔离、指纹浏览器怎么配、出问题先查哪。每篇只讲能直接照做的结论。"}]}</script>
 </head>
 <body>
 
@@ -26,13 +26,13 @@
 
 <header class="hd">
   <div class="wrap hd-row">
-    <a class="logo" href="/" aria-label="IP777 跨境网络笔记 首页">
+    <a class="logo" href="/notes/" aria-label="IP777 跨境网络笔记 首页">
       <span class="logo-mark" aria-hidden="true">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.6" stroke="#fff" stroke-width="1.8"/><path d="M3.4 12h17.2" stroke="#fff" stroke-width="1.8"/><ellipse cx="12" cy="12" rx="4" ry="8.6" stroke="#fff" stroke-width="1.8"/></svg>
       </span>
       <span class="logo-txt"><b>IP777 跨境网络笔记</b><small>ip777.work</small></span>
     </a>
-    <nav class="nav" aria-label="分类导航"><a href="/c/guide/">选型指南</a><a href="/c/scenario/">场景方案</a><a href="/c/ops/">运维排坑</a></nav>
+    <nav class="nav" aria-label="分类导航"><a href="/notes/c/guide/">选型指南</a><a href="/notes/c/scenario/">场景方案</a><a href="/notes/c/ops/">运维排坑</a></nav>
     <a class="btn btn-cta" href="#contact">免费咨询</a>
   </div>
 </header>
@@ -40,7 +40,7 @@
 <main id="main">
 <section class="page-hd">
   <div class="wrap">
-    <nav class="crumbs-inline" aria-label="面包屑"><a href="/">首页</a><i>/</i><span>分类</span></nav>
+    <nav class="crumbs-inline" aria-label="面包屑"><a href="/notes/">首页</a><i>/</i><span>分类</span></nav>
     <h1>运维排坑</h1>
     <p>验证码、限流、环境配置踩坑，出问题时按顺序排查，少走弯路。</p>
     <span class="count">共 2 篇</span>
@@ -49,7 +49,7 @@
 
 <section class="sec sec-tight">
   <div class="wrap">
-    <div class="cards"><article class="card"><a href="/p/diagnose-ip-or-environment/"><span class="card-cat">运维排坑</span><h3>账号老出验证码，先别急着换 IP</h3><p>换 IP 之前先做三步判断，多半能省下一条 IP 的钱。</p><span class="card-meta">2026-12-18 · 约 2 分钟</span></a></article><article class="card"><a href="/p/browser-fingerprint-pitfalls/"><span class="card-cat">运维排坑</span><h3>指纹浏览器配置里最常见的 4 个坑</h3><p>时区对不上 IP、WebRTC 漏真实地址、Cookie 串号、环境乱改——四条全中的人不少。</p><span class="card-meta">2026-12-16 · 约 2 分钟</span></a></article></div>
+    <div class="cards"><article class="card"><a href="/notes/p/diagnose-ip-or-environment/"><span class="card-cat">运维排坑</span><h3>账号老出验证码，先别急着换 IP</h3><p>换 IP 之前先做三步判断，多半能省下一条 IP 的钱。</p><span class="card-meta">2026-12-18 · 约 2 分钟</span></a></article><article class="card"><a href="/notes/p/browser-fingerprint-pitfalls/"><span class="card-cat">运维排坑</span><h3>指纹浏览器配置里最常见的 4 个坑</h3><p>时区对不上 IP、WebRTC 漏真实地址、Cookie 串号、环境乱改——四条全中的人不少。</p><span class="card-meta">2026-12-16 · 约 2 分钟</span></a></article></div>
   </div>
 </section>
 
@@ -77,7 +77,7 @@
       </div>
       <div class="contact-r">
         <div class="qr-card">
-          <img src="/assets/wechat-qr.png" alt="顾问微信二维码（微信号 ip110kj）" width="440" height="440" loading="lazy" decoding="async" />
+          <img src="/notes/assets/wechat-qr.png" alt="顾问微信二维码（微信号 ip110kj）" width="440" height="440" loading="lazy" decoding="async" />
           <b>微信扫码，直接对话</b>
           <span>微信号 ip110kj · QQ 3476179</span>
         </div>
@@ -98,7 +98,7 @@
       </div>
       <div class="ft-col">
         <h5>分类</h5>
-        <a href="/c/guide/">选型指南</a><a href="/c/scenario/">场景方案</a><a href="/c/ops/">运维排坑</a>
+        <a href="/notes/c/guide/">选型指南</a><a href="/notes/c/scenario/">场景方案</a><a href="/notes/c/ops/">运维排坑</a>
       </div>
       <div class="ft-col">
         <h5>联系顾问</h5>
@@ -117,6 +117,6 @@
 
 <div class="bar"><span>有场景问题？微信 <b>ip110kj</b></span><a href="#contact" class="bar-btn">咨询顾问</a></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="/assets/site.js" defer></script>
+<script src="/notes/assets/site.js" defer></script>
 </body>
 </html>

@@ -11,7 +11,8 @@
 ```
 ip777-pages/
 ├── build.py                    # 生成器（纯标准库，零依赖，≈700 行）
-├── publish.py                  # 一键发布：建仓库 → 改配置 → 构建 → push → 开 Pages
+├── publish.py                  # 一键发布到 GitHub Pages（建仓库→改配置→构建→push→开 Pages）
+├── deploy_notes.py             # ★ 当前实际发布：构建 → 上传到 189.24.64.225:/var/www/ip777.work/notes/
 ├── PLAN.md                     # 发布规划：账号数 / 频率 / 排期 / 选题池 / 红线
 ├── .gitignore                  # 忽略 outputs/、*.bak 等
 ├── data/
@@ -141,20 +142,34 @@ python build.py --all                  # 忽略排期，本地预览全部（含
 python build.py --today 2026-12-30     # 以指定日期为基准构建
 ```
 
-`pages.yml` 已加每日 01:00 UTC（北京 09:00）定时构建，到期文章会自动上线。发布节奏、账号建议和后续选题见根目录 **`PLAN.md`**。
+### 当前实际发布方式（2026-12-19 起）
 
-**一条命令发布到 GitHub**（拿到 GitHub 用户名 + PAT 之后）：
+`pages.ip777.work`（GitHub Pages 自定义域）在国内实测被 SNI 阻断（TLS 握手中断，换 GitHub 的 4 个 IP 都一样；换 SNI 成 `hua20124945.github.io` 能通，从香港机访问则 200），所以主访问入口改为 **`https://ip777.work/notes/`**——挂在已有的香港机 `189.24.64.225` 上，目录 `/var/www/ip777.work/notes/`，nginx 已加 `location /notes/`。
 
-```bash
-python publish.py --user <GitHub用户名> --token <PAT>                          # 项目页：用户名.github.io/ip777-pages/
-python publish.py --user <GitHub用户名> --token <PAT> --domain pages.ip777.work  # 自定义域名
+`data/site.json` 现在是：
+
+```json
+"url": "https://ip777.work",
+"base": "/notes",
+"cname": ""
 ```
 
-脚本会：建仓库（Public）→ 改 `site.json` 的 url/base/cname → 构建 → push `main` → 开 Pages（main /docs）→ 打印 DNS 记录指引。
+发布就一条命令（构建 + 上传 + 清理旧文件）：
+
+```bash
+python deploy_notes.py            # build --strict → sftp 到 /var/www/ip777.work/notes/
+python deploy_notes.py --no-build # 只上传现有 docs/
+```
+
+到期文章的上线：到日期后跑一次 `python deploy_notes.py` 即可（`build` 按当天过滤排期）；想自动可给这台电脑加计划任务。
+
+GitHub 仓库 `hua20124945/ip777-pages` 继续作为源码/版本备份，`git push` 可选；**GitHub Pages 已关闭**，Cloudflare 里 `pages` 的 CNAME 可删。
 
 ---
 
-## 四、部署到 GitHub Pages
+## 四、部署到 GitHub Pages（历史方案）
+
+> 2026-12-19 起 GitHub Pages 已关闭、国内直连 `pages.ip777.work` 不通，主站改由 `deploy_notes.py` 发布到 `ip777.work/notes/`（见第三节）。下面是原 GitHub Pages 部署方法，备查/换域名时用。
 
 ### 方案 A：`docs/` 直出（推荐，最稳）
 
