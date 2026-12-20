@@ -267,12 +267,16 @@ def _handle_line(conn, links: set[str], salt: str, line: str, agg: dict) -> None
         agg["skip"] += 1
         return
     # Host 必须是本站域名：挡掉裸 IP / 未知 Host / 扫描器乱填 Host；
-    # 无 host 字段的旧格式行（日志改造前）一律不统计，避免把 IP 直连算进首页
+    # 日志改造前的老格式没有 host 字段：首页（/）无法区分 IP 直连，丢弃；其它路径保留
+    path = urlparse(m.group("path")).path
     host = m.group("host")
-    if host is None or host.lower().split(":")[0] not in SITE_HOSTS:
+    if host is None:
+        if path == "/":
+            agg["skip"] += 1
+            return
+    elif host.lower().split(":")[0] not in SITE_HOSTS:
         agg["skip"] += 1
         return
-    path = urlparse(m.group("path")).path
     if path not in links:
         agg["skip"] += 1
         return
