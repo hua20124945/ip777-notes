@@ -44,6 +44,7 @@ LINE_RE = re.compile(
     r'^(?P<ip>\S+) \S+ \S+ \[(?P<ts>[^\]]+)\] '
     r'"(?P<method>[A-Z]+) (?P<path>\S+)(?: [^"]*)?" '
     r'(?P<status>\d{3}) (?P<size>\S+) "(?P<ref>[^"]*)" "(?P<ua>[^"]*)"'
+    r'(?: "(?P<host>[^"]*)")?\s*$'
 )
 
 BOT_UA_RE = re.compile(r"(?i)" + "|".join([
@@ -179,7 +180,13 @@ def sync_links(conn, docs: Path) -> set[str]:
                     "post" if p.startswith("/notes/p/") else
                     "category" if p.startswith("/notes/c/") else "page")
             title = ""
-            f = docs / p.strip("/") / "index.html"
+            if p == "/notes/":
+                rel = ""
+            elif p.startswith("/notes/"):
+                rel = p[len("/notes/"):].strip("/")
+            else:
+                rel = p.strip("/")
+            f = (docs / rel / "index.html") if rel else (docs / "index.html")
             if f.exists():
                 m = re.search(r"<title>(.*?)</title>", f.read_text(encoding="utf-8", errors="ignore"), re.S)
                 if m:
@@ -257,6 +264,12 @@ def _handle_line(conn, links: set[str], salt: str, line: str, agg: dict) -> None
     m, dt = parsed
     method = m.group("method")
     if method != "GET":
+        agg["skip"] += 1
+        return
+    # Host 必须是本站域名：挡掉裸 IP / 未知 Host / 扫描器乱填 Host；
+    # 无 host 字段的旧格式行（日志改造前）一律不统计，避免把 IP 直连算进首页
+    host = m.group("host")
+    if host is None or host.lower().split(":")[0] not in SITE_HOSTS:
         agg["skip"] += 1
         return
     path = urlparse(m.group("path")).path
