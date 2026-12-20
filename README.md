@@ -12,7 +12,8 @@
 ip777-pages/
 ├── build.py                    # 生成器（纯标准库，零依赖，≈700 行）
 ├── publish.py                  # 一键发布到 GitHub Pages（建仓库→改配置→构建→push→开 Pages）
-├── deploy_notes.py             # ★ 当前实际发布：构建 → 上传到 189.24.64.225:/var/www/ip777.work/notes/
+├── deploy_notes.py             # ★ 手动发布：构建 → 上传到 189.24.64.225:/var/www/ip777.work/notes/
+├── autopublish.py              # ★ 服务器端自动发布（cron 用）：构建 → rsync → IndexNow/百度新 URL 推送
 ├── PLAN.md                     # 发布规划：账号数 / 频率 / 排期 / 选题池 / 红线
 ├── .gitignore                  # 忽略 outputs/、*.bak 等
 ├── data/
@@ -161,9 +162,15 @@ python deploy_notes.py            # build --strict → sftp 到 /var/www/ip777.w
 python deploy_notes.py --no-build # 只上传现有 docs/
 ```
 
-到期文章的上线：到日期后跑一次 `python deploy_notes.py` 即可（`build` 按当天过滤排期）；想自动可给这台电脑加计划任务。
+到期文章的上线：到日期后跑一次 `python deploy_notes.py` 即可（`build` 按当天过滤排期）。
 
-GitHub 仓库 `hua20124945/ip777-pages` 继续作为源码/版本备份，`git push` 可选；**GitHub Pages 已关闭**，Cloudflare 里 `pages` 的 CNAME 可删。
+**全自动（2026-12-20 起）**：`189.24.64.225` 上已装好每日 cron（UTC 01:05 = 北京 09:05），执行 `/opt/ip777-auto-state/run.sh`：`git fetch + reset` 到仓库最新 → `python3 autopublish.py`（`build.py --strict` → `rsync` 到 `/var/www/ip777.work/notes/` → 把 sitemap 里**新增**的 URL 推给 IndexNow = Bing/Yandex，配置了百度 token 就一起推 → 提交记录存 `/opt/ip777-auto-state/state.json`）。日志 `/var/log/ip777-auto.log`。以后只要 `git push` 到 `main`，到期文章第二天早上自动上线并自动提交搜索引擎，不用开这台电脑。
+
+- 手动立即生效：`python deploy_notes.py`（本地构建上传）；下一次 cron 会把新 URL 补推给 IndexNow
+- 百度 API 推送：百度站长验证站点后，把 token 写进 `/opt/ip777-auto-state/baidu_token.txt` 即可自动生效（没有该文件就跳过）
+- 服务器端手动诊断：`cd /opt/ip777-auto && python3 autopublish.py --dry-run`
+
+GitHub 仓库 `hua20124945/ip777-pages` 继续作为源码/发布源，`git push` 是自动发布的前提；**GitHub Pages 已关闭**，Cloudflare 里 `pages` 的 CNAME 可删。
 
 ---
 
