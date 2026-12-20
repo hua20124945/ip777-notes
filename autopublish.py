@@ -137,7 +137,8 @@ def submit_indexnow(urls: list[str]) -> list[str]:
 
 
 def submit_baidu(urls: list[str], token: str) -> list[str]:
-    q = urllib.parse.urlencode({"site": SITE_URL, "token": token})
+    # 百度要求 site 参数原样（不能 urlencode 成 https%3A%2F%2F...），否则返回 400 site init fail
+    q = f"site={SITE_URL}&token={urllib.parse.quote(token, safe='')}"
     code, body = http_post(f"{BAIDU_ENDPOINT}?{q}", "\n".join(urls).encode("utf-8"), {
         "Content-Type": "text/plain",
         "User-Agent": "curl/8.0",
