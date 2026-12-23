@@ -1,5 +1,7 @@
 # IP777 Notes · 跨境网络笔记
 
+**Zero-dependency Python static site generator + residential IP & cross-border e-commerce notes: one JSON file per article renders a full SEO site (categories, posts, sitemap, RSS, JSON-LD, internal links), with content validation, scheduled publishing, IndexNow / Baidu URL push, a single-file landing page and a hand-written SVG analytics dashboard.** Python 3.9+ · 0 third-party dependencies · MIT · Live: <https://ip777.work/notes/>
+
 **一个零依赖的 Python 静态内容站生成器，外加一套持续更新的住宅 IP / 多账号环境实战笔记、一个单文件主站落地页和一个访问统计看板。**
 
 一篇文章 = 一个 JSON 文件，跑一条命令生成整站：首页、分类页、文章页、sitemap、RSS、404、内链、结构化数据、默认配图。自带文章校验、按日期排期发布、每日定时上线、搜索引擎自动推送（IndexNow / 百度 API）和基于 nginx 日志的访问统计与可视化看板。
