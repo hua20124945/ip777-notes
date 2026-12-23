@@ -57,6 +57,8 @@
       <div class="tags"><span class="tag">#指纹浏览器</span><span class="tag">#环境配置</span><span class="tag">#防关联</span></div>
     </header>
 
+    <figure class="post-cover"><img src="/notes/assets/ip-check-sample.png" alt="住宅 IP 检测结果示例：ASN 归属运营商，家庭宽带 IP / 原生 IP，欺诈评分低" loading="lazy" decoding="async" /><figcaption>住宅 IP 检测结果示例：ASN 属运营商、家庭宽带 / 原生 IP、欺诈评分 11/100</figcaption></figure>
+
     <div class="prose"><h2>坑一：时区和 IP 地区对不上</h2>
 <p>最常见的错误：IP 是美国，系统时区还是北京时间，浏览器语言还是 zh-CN。平台一眼就能看出异常。</p>
 <p>正确做法：环境时区、语言、IP 地区三者保持一致。美区 IP 配 America/New_York 或洛杉矶时区，语言 en-US。</p>
@@ -82,7 +84,7 @@
 
     <section class="related">
       <h2>相关阅读</h2>
-      <div class="cards"><article class="card"><a href="/notes/p/diagnose-ip-or-environment/"><span class="card-cat">运维排坑</span><h3>账号老出验证码，先别急着换 IP</h3><p>换 IP 之前先做三步判断，多半能省下一条 IP 的钱。</p><span class="card-meta">2026-12-18 · 约 2 分钟</span></a></article><article class="card"><a href="/notes/p/amazon-multi-store-anti-association/"><span class="card-cat">场景方案</span><h3>亚马逊多店铺防关联：IP 只是第一层</h3><p>IP 只是入场券。网络、环境、资料、行为四层都守住，店铺才谈得上长期稳。</p><span class="card-meta">2026-12-12 · 约 2 分钟</span></a></article><article class="card"><a href="/notes/p/isp-residential-ip-vs-datacenter-ip/"><span class="card-cat">选型指南</span><h3>ISP 住宅 IP 和机房 IP 到底差在哪？自己就能分辨</h3><p>主机商卖的是机房段，运营商卖的是住宅段。看 ASN 和 rDNS，两分钟就能分辨。</p><span class="card-meta">2026-12-20 · 约 3 分钟</span></a></article></div>
+      <div class="cards"><article class="card"><a href="/notes/p/diagnose-ip-or-environment/"><span class="card-cat">运维排坑</span><h3>账号老出验证码，先别急着换 IP</h3><p>换 IP 之前先做三步判断，多半能省下一条 IP 的钱。</p><span class="card-meta">2026-12-18 · 约 2 分钟</span></a></article><article class="card"><a href="/notes/p/amazon-multi-store-anti-association/"><span class="card-cat">场景方案</span><h3>亚马逊多店铺防关联：IP 只是第一层</h3><p>IP 只是入场券。网络、环境、资料、行为四层都守住，店铺才谈得上长期稳。</p><span class="card-meta">2026-12-12 · 约 2 分钟</span></a></article><article class="card"><a href="/notes/p/dedicated-vs-shared-residential-ip/"><span class="card-cat">选型指南</span><h3>独享 IP 和共享 IP 怎么选？别只看价格</h3><p>价格差三倍，风险差更多。主账号必须独享，临时任务可以共享。</p><span class="card-meta">2026-12-22 · 约 2 分钟</span></a></article></div>
     </section>
 
     <nav class="pn"><span></span><a class="pn-a pn-r" href="/notes/p/diagnose-ip-or-environment/"><small>下一篇</small><b>账号老出验证码，先别急着换 IP</b></a></nav>

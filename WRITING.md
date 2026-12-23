@@ -59,6 +59,13 @@
   - 正文是经验分享口吻，不写「本文由 AI 生成」之类的话
 - 写作风格：结论先行、口语、能直接照做；跟已有文章一个味道（可以读两篇已发布的做参照）。
 
+## 文章配图
+
+- 每篇文章顶部**自动带一张 IP 检测结果示例图**（`assets/ip-check-sample.png`，由 `build.py` 的 `DEFAULT_COVER` 注入，模板里是 `{{COVER}}`），新文章不用在 JSON 里写图。
+- 个别文章想换专属配图：在该篇 JSON 里加 `"image": "assets/xxx.png"`、可选 `"image_caption": "图注"`、`"image_alt": "替代文字"`；图片文件放 `assets/` 下，随 `docs/` 一起被构建。
+- 正文中插图片用单独一行 Markdown：`![图注文字](assets/xxx.png)`，会渲染成带图注的 `<figure class="post-fig">`。
+- 不要引用站外图片（会被盗链/加载慢），所有图都放仓库 `assets/`。
+
 ## 写完怎么验、怎么发
 
 在仓库根目录（`ip777-pages/`）执行，Python 用这个路径：

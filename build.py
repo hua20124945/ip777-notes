@@ -27,6 +27,13 @@ DIR_ASSETS = ROOT / "assets"
 DIR_OUT = ROOT / "docs"
 
 REQUIRED_FIELDS = ("slug", "title", "description", "category", "date", "body")
+
+# 文章默认配图（IP 查询结果示例）；单篇可通过 image / image_caption 覆盖
+DEFAULT_COVER = (
+    "assets/ip-check-sample.png",
+    "住宅 IP 检测结果示例：ASN 归属运营商，家庭宽带 IP / 原生 IP，欺诈评分低",
+    "住宅 IP 检测结果示例：ASN 属运营商、家庭宽带 / 原生 IP、欺诈评分 11/100",
+)
 SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 
 WARNINGS: list[str] = []
@@ -74,6 +81,9 @@ def inline_md(s: str, base: str = "") -> str:
     return s
 
 
+RE_IMG_LINE = re.compile(r"^!\[([^\]]*)\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)$")
+
+
 def md_to_html(text: str, base: str = "") -> str:
     out: list[str] = []
     buf: list[str] = []
@@ -95,6 +105,15 @@ def md_to_html(text: str, base: str = "") -> str:
         if not line:
             close_para()
             close_list()
+            continue
+        mi = RE_IMG_LINE.match(line)
+        if mi:
+            close_para()
+            close_list()
+            alt, src = mi.group(1).strip(), mi.group(2).strip()
+            url = src if src.startswith(("http://", "https://")) else (base + "/" + src.lstrip("/") if base else "/" + src.lstrip("/"))
+            cap = f"<figcaption>{esc(alt)}</figcaption>" if alt else ""
+            out.append(f'<figure class="post-fig"><img src="{esc(url)}" alt="{esc(alt)}" loading="lazy" decoding="async" />{cap}</figure>')
             continue
         m = re.match(r"^(#{2,3})\s+(.*)$", line)
         if m:
@@ -156,6 +175,18 @@ _RE_TPL = re.compile(r"\{\{([A-Z0-9_]+)\}\}")
 
 def read_tpl(name: str) -> str:
     return (DIR_TPL / name).read_text(encoding="utf-8")
+
+
+def post_cover_html(post: dict, base: str) -> str:
+    """文章顶部配图：优先用 post['image']，否则用默认 IP 检测示例图。"""
+    src = (post.get("image") or DEFAULT_COVER[0]).strip().lstrip("/")
+    alt = (post.get("image_alt") or DEFAULT_COVER[1]).strip()
+    cap = (post.get("image_caption") or DEFAULT_COVER[2]).strip()
+    url = esc(base + "/" + src if not src.startswith("http") else src)
+    figcap = f"<figcaption>{esc(cap)}</figcaption>" if cap else ""
+    return (f'<figure class="post-cover">'
+            f'<img src="{url}" alt="{esc(alt)}" loading="lazy" decoding="async" />'
+            f'{figcap}</figure>')
 
 
 def render(tpl: str, ctx: dict) -> str:
@@ -434,6 +465,7 @@ class Site:
                 "READ": str(reading_time(p["body"])),
                 "TAGS": tags,
                 "BODY": md_to_html(p["body"], self.base),
+                "COVER": post_cover_html(p, self.base),
                 "FAQ": faq_html,
                 "RELATED": related_html,
                 "PN": pn,
