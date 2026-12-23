@@ -1,0 +1,830 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>链接访问统计看板</title>
+<style>
+:root{
+  --blue:#1E5AFF; --blue-deep:#1B4BD8; --blue-soft:#EDF3FF; --ink:#0B1220; --body:#5A6B85; --muted:#7C8AA0;
+  --line:#E6EEFA; --line-soft:#EFF3F9; --bg:#F6F9FF; --card:#fff;
+  --amber:#F59E0B; --slate:#94A3B8; --red:#EF4444; --green:#12B76A;
+  --radius:18px; --shadow:0 1px 2px rgba(16,42,92,.04), 0 12px 32px -20px rgba(16,42,92,.22);
+  --font:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  --mono:"SF Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--font);color:var(--ink);background:var(--bg);font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased}
+body.lock{overflow:hidden}
+button{font-family:inherit}
+[hidden]{display:none !important}
+
+.topbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:66px;padding:10px 0}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.logo{width:38px;height:38px;border-radius:11px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px;letter-spacing:-.02em;box-shadow:0 6px 16px rgba(30,90,255,.28);flex:none}
+.brand-txt{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.brand-txt b{font-size:15px;white-space:nowrap}
+.brand-txt span{font-size:12px;color:var(--muted);white-space:nowrap}
+.topbar-right{display:flex;align-items:center;gap:14px}
+.updated{font-size:12px;color:var(--muted);white-space:nowrap}
+.seg{display:inline-flex;background:#EEF3FB;border-radius:10px;padding:3px;gap:2px}
+.seg button{border:0;background:transparent;padding:7px 14px;border-radius:8px;font-size:13px;color:var(--body);cursor:pointer;font-weight:500;white-space:nowrap;transition:.18s}
+.seg button:hover{color:var(--ink)}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(16,42,92,.12);font-weight:600}
+
+main{padding:24px 0 8px}
+
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px 15px;cursor:pointer;transition:transform .18s,box-shadow .2s,border-color .2s;box-shadow:var(--shadow);position:relative}
+.kpi:hover{transform:translateY(-2px);border-color:#C9DAFF}
+.kpi.static{cursor:default}
+.kpi.static:hover{transform:none;border-color:var(--line)}
+.k-label{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--body);font-weight:500}
+.dot{width:8px;height:8px;border-radius:50%;flex:none}
+.k-val{font-size:31px;font-weight:750;letter-spacing:-.02em;margin:8px 0 6px;line-height:1;font-variant-numeric:tabular-nums}
+.k-sub{font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+.kpi.primary{background:linear-gradient(155deg,#1E5AFF 0%,#326CFF 100%);border-color:transparent;color:#fff}
+.kpi.primary .k-label{color:rgba(255,255,255,.85)}
+.kpi.primary .k-sub{color:rgba(255,255,255,.78)}
+.kpi.primary .dot{box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+
+.grid2{display:grid;grid-template-columns:1.62fr 1fr;gap:16px;margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);min-width:0}
+.card-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:20px 22px 8px}
+.card-hd h2{margin:0;font-size:15px;letter-spacing:-.01em}
+.sub{margin:3px 0 0;font-size:12px;color:var(--muted)}
+
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--body);padding-top:2px}
+.legend span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.legend i{width:8px;height:8px;border-radius:2px;display:inline-block}
+
+.chart-box{position:relative;height:286px;padding:4px 12px 14px}
+.chart-box svg{display:block;width:100%;height:100%;overflow:visible}
+.bar{cursor:pointer}
+.tip{position:absolute;left:0;top:0;pointer-events:none;background:#0B1220;color:#fff;font-size:12px;border-radius:10px;padding:9px 12px;opacity:0;transform:translate(-50%,-100%);transition:opacity .12s;white-space:nowrap;z-index:5;box-shadow:0 10px 26px rgba(11,18,32,.28);min-width:112px}
+.tip.show{opacity:1}
+.tip b{display:block;font-size:12px;margin-bottom:4px;font-weight:600}
+.tip .row{display:flex;justify-content:space-between;gap:16px;line-height:1.6}
+.tip .row i{width:7px;height:7px;border-radius:2px;display:inline-block;margin-right:5px}
+
+.donut-wrap{display:flex;align-items:center;gap:16px;padding:12px 22px 22px;flex-wrap:wrap}
+.donut{width:170px;height:170px;flex:none;position:relative}
+.donut svg{width:100%;height:100%;display:block}
+.donut circle.seg{cursor:pointer;transition:opacity .15s}
+.donut circle.seg:hover{opacity:.8}
+.donut-center{position:absolute;inset:0;display:grid;place-items:center;text-align:center;pointer-events:none}
+.donut-center b{display:block;font-size:27px;line-height:1.1;font-variant-numeric:tabular-nums}
+.donut-center small{font-size:11px;color:var(--muted)}
+.donut-legend{list-style:none;margin:0;padding:0;flex:1;min-width:150px;display:flex;flex-direction:column;gap:4px}
+.donut-legend li{display:grid;grid-template-columns:10px 1fr auto 42px;align-items:center;gap:8px;font-size:13px;cursor:pointer;padding:7px 8px;border-radius:9px;transition:background .15s}
+.donut-legend li:hover{background:var(--bg)}
+.donut-legend i{width:10px;height:10px;border-radius:3px}
+.donut-legend .n{font-weight:600;font-variant-numeric:tabular-nums}
+.donut-legend .p{color:var(--muted);font-size:12px;text-align:right;font-variant-numeric:tabular-nums}
+
+.table-card{margin-bottom:22px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 13px;font-size:12.5px;color:var(--body);cursor:pointer;transition:.15s;white-space:nowrap}
+.chips button:hover{border-color:#C9DAFF;color:var(--blue-deep)}
+.chips button.on{background:var(--blue-soft);border-color:#C9DAFF;color:var(--blue-deep);font-weight:600}
+.table-wrap{overflow-x:auto;padding:4px 8px 10px}
+table{width:100%;border-collapse:collapse;min-width:780px}
+th{font-size:12px;font-weight:500;color:var(--muted);text-align:right;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap;user-select:none}
+th.l,td.l{text-align:left}
+th[data-sort]{cursor:pointer}
+th[data-sort]:hover{color:var(--ink)}
+th .arr{font-size:11px;margin-left:3px;opacity:.55}
+th.sorted{color:var(--ink);font-weight:600}
+th.sorted .arr{opacity:1;color:var(--blue)}
+td{padding:12px;border-bottom:1px solid var(--line-soft);text-align:right;font-variant-numeric:tabular-nums;font-size:13.5px;vertical-align:middle}
+tbody tr{cursor:pointer;transition:background .14s;outline:none}
+tbody tr:hover,tbody tr:focus-visible{background:#F5F9FF}
+tbody tr:last-child td{border-bottom:0}
+.t-title{font-weight:600;color:var(--ink);max-width:360px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.t-path{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:360px}
+.badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:500;background:#F1F5FB;color:#475569;white-space:nowrap}
+.badge.k-post{background:#ECFDF3;color:#0E9F5D}
+.badge.k-category{background:#FEF3E6;color:#C2410C}
+.badge.k-home{background:var(--blue-soft);color:var(--blue-deep)}
+.v-cell{display:inline-flex;flex-direction:column;align-items:flex-end;gap:4px}
+.cellbar{width:46px;height:4px;border-radius:99px;background:#EDF2FA;overflow:hidden}
+.cellbar i{display:block;height:100%;border-radius:99px;background:var(--blue)}
+.zero{color:#C3CEDF}
+.t-recent{color:var(--body);font-size:12.5px;white-space:nowrap}
+.empty{text-align:center;color:var(--muted);padding:34px 0}
+
+.foot{font-size:12px;color:var(--muted);text-align:center;padding:4px 0 30px;line-height:1.8}
+
+.scrim{position:fixed;inset:0;background:rgba(11,18,32,.36);opacity:0;pointer-events:none;transition:opacity .25s;z-index:70;backdrop-filter:blur(2px)}
+.scrim.show{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(540px,100%);background:#fff;z-index:80;transform:translateX(102%);transition:transform .3s cubic-bezier(.22,.8,.3,1);display:flex;flex-direction:column;box-shadow:-18px 0 50px rgba(11,18,32,.16)}
+.drawer.open{transform:none}
+.drawer-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:18px 20px 14px;border-bottom:1px solid var(--line)}
+.drawer-ttl{min-width:0;flex:1}
+.drawer-hd h3{margin:0;font-size:17px;line-height:1.35;word-break:break-word}
+.d-sub{font-size:12px;color:var(--muted);margin-top:4px}
+.drawer-close,.drawer-back{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:16px;line-height:1;cursor:pointer;color:var(--body);flex:none;display:grid;place-items:center;transition:.15s}
+.drawer-close:hover,.drawer-back:hover{background:var(--bg);color:var(--ink)}
+.drawer-body{padding:18px 20px 30px;overflow-y:auto;flex:1}
+
+.d-path{font-family:var(--mono);font-size:12px;color:var(--body);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 11px;display:flex;justify-content:space-between;gap:10px;align-items:center;word-break:break-all}
+.copy{border:0;background:transparent;color:var(--blue);font-size:12px;cursor:pointer;white-space:nowrap;padding:0 2px;font-family:var(--font)}
+.d-actions{display:flex;gap:10px;margin:14px 0 16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:10px;font-size:13px;font-weight:600;padding:10px 16px;cursor:pointer;text-decoration:none;border:1px solid transparent;transition:.18s;flex:1}
+.btn.primary{background:var(--blue);color:#fff}
+.btn.primary:hover{background:var(--blue-deep)}
+.btn.ghost{background:#fff;border-color:var(--line);color:var(--ink)}
+.btn.ghost:hover{border-color:#C9DAFF;background:var(--blue-soft)}
+.preview{margin:0 0 16px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.preview iframe{display:block;width:100%;height:400px;border:0}
+.d-kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.d-kpis>div{background:var(--bg);border-radius:12px;padding:10px 6px;text-align:center}
+.d-kpis b{display:block;font-size:19px;font-variant-numeric:tabular-nums;line-height:1.25}
+.d-kpis span{font-size:11px;color:var(--muted)}
+.d-kpis>div.hl{background:var(--blue-soft)}
+.d-kpis>div.hl b{color:var(--blue-deep)}
+h4.d-h{font-size:13px;margin:22px 0 10px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-weight:600}
+h4.d-h small{font-weight:400;font-size:11.5px;color:var(--muted)}
+.mini-chart{height:118px}
+.mini-chart svg{display:block;width:100%;height:100%;overflow:visible}
+.visits{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.visits li{display:grid;grid-template-columns:74px 54px 1fr;gap:8px;align-items:center;font-size:12.5px;padding:9px 10px;background:#FBFCFE;border:1px solid var(--line-soft);border-radius:10px}
+.vt{font-variant-numeric:tabular-nums;color:var(--body);font-size:12px;white-space:nowrap}
+.pill{display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;border-radius:999px;padding:3px 7px;white-space:nowrap}
+.pill.valid{background:#EAF1FF;color:#1B4BD8}
+.pill.repeat{background:#FEF3E6;color:#B45309}
+.pill.bot{background:#F1F5FB;color:#64748B}
+.pill.abnormal{background:#FEECEC;color:#DC2626}
+.vr{color:var(--body);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vr small{color:var(--muted)}
+.note{font-size:11.5px;color:var(--muted);margin:14px 0 0}
+.dlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.dlist li{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 12px;border:1px solid var(--line-soft);border-radius:11px;cursor:pointer;transition:.15s;background:#fff}
+.dlist li:hover{border-color:#C9DAFF;background:#F6FAFF}
+.dlist li[data-path]:hover .t b{color:var(--blue-deep)}
+.dlist .t{min-width:0}
+.dlist .t b{display:block;font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dlist .t small{font-family:var(--mono);font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.dlist .v{font-weight:700;font-variant-numeric:tabular-nums;font-size:16px;flex:none;text-align:right;line-height:1.2}
+.dlist .v small{display:block;font-weight:400;font-size:11px;color:var(--muted)}
+
+@media (max-width:1080px){
+  .kpis{grid-template-columns:repeat(3,1fr)}
+  .grid2{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  .wrap{padding:0 16px}
+  .topbar-in{flex-wrap:wrap;gap:10px;min-height:0;padding:12px 0}
+  .topbar-right{width:100%;justify-content:space-between}
+  .updated{display:none}
+  .seg{flex:1}
+  .seg button{flex:1;padding:8px 6px}
+  main{padding:16px 0 4px}
+  .kpis{grid-template-columns:repeat(2,1fr);gap:12px}
+  .kpi{padding:15px 15px 13px}
+  .k-val{font-size:27px}
+  .chart-box{height:236px;padding:4px 8px 10px}
+  .card-hd{padding:16px 16px 6px;flex-wrap:wrap}
+  .donut-wrap{padding:8px 16px 18px;gap:12px}
+  .donut{width:148px;height:148px}
+  .table-wrap{padding:2px 0 6px;overflow:visible}
+  table{min-width:0}
+  thead{display:none}
+  table,tbody,tr,td{display:block}
+  tbody tr{display:grid;grid-template-columns:repeat(5,1fr);gap:10px 4px;padding:14px 16px;border-bottom:1px solid var(--line)}
+  .cellbar{width:38px}
+  td{border:0;padding:0;text-align:left}
+  td::before{content:attr(data-label);display:block;font-size:11px;color:var(--muted);margin-bottom:2px;font-weight:400}
+  td.t-main{grid-column:1/-1}
+  td.t-main::before{display:none}
+  td.t-kind{display:none}
+  td.t-recent{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center}
+  td.t-recent::before{margin:0}
+  .t-title{max-width:calc(100vw - 76px)}
+  .t-path{max-width:calc(100vw - 76px)}
+  .v-cell{align-items:flex-start}
+  .empty{text-align:center}
+  .drawer{top:auto;left:0;right:0;bottom:0;width:100%;height:88vh;border-radius:20px 20px 0 0;transform:translateY(104%);box-shadow:0 -14px 44px rgba(11,18,32,.2)}
+  .drawer.open{transform:none}
+  .drawer-hd{padding:16px 16px 12px}
+  .drawer-body{padding:16px 16px 28px}
+  .d-kpis{grid-template-columns:repeat(3,1fr)}
+  .preview iframe{height:320px}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <div class="brand">
+      <div class="logo" id="brandLogo">i7</div>
+      <div class="brand-txt">
+        <b id="brandSite">ip777.work</b>
+        <span>链接访问统计看板</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span class="updated" id="updatedAt"></span>
+      <div class="seg" id="rangeSeg" role="tablist" aria-label="时间范围">
+        <button type="button" data-range="today" role="tab">今日</button>
+        <button type="button" data-range="d7" role="tab">近 7 天</button>
+        <button type="button" data-range="total" role="tab" class="on">累计</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kpis" id="kpis" aria-label="关键指标"></section>
+
+  <section class="grid2">
+    <div class="card">
+      <div class="card-hd">
+        <div>
+          <h2>每日访问趋势</h2>
+          <p class="sub">近 14 天，按判定结果堆叠 · 点击柱子查看当日明细</p>
+        </div>
+        <div class="legend" id="trendLegend"></div>
+      </div>
+      <div class="chart-box" id="trendBox">
+        <svg id="trendSvg" role="img" aria-label="每日访问趋势图"></svg>
+        <div class="tip" id="tip"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-hd">
+        <div>
+          <h2>判定构成</h2>
+          <p class="sub">点击色块或图例查看该判定的链接分布</p>
+        </div>
+      </div>
+      <div class="donut-wrap">
+        <div class="donut" id="donut"></div>
+        <ul class="donut-legend" id="donutLegend"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="card table-card">
+    <div class="card-hd">
+      <div>
+        <h2>链接明细</h2>
+        <p class="sub">点击表头排序 · 点击任意行查看该链接的访问详情与页面预览</p>
+      </div>
+      <div class="chips" id="kindChips" role="group" aria-label="分类筛选">
+        <button type="button" data-kind="all" class="on">全部</button>
+        <button type="button" data-kind="page">首页·列表</button>
+        <button type="button" data-kind="category">栏目</button>
+        <button type="button" data-kind="post">文章</button>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table id="tbl">
+        <thead>
+          <tr>
+            <th class="l">链接</th>
+            <th class="l">类型</th>
+            <th data-sort="valid">有效<span class="arr">↕</span></th>
+            <th data-sort="repeat">重复<span class="arr">↕</span></th>
+            <th data-sort="bot">爬虫<span class="arr">↕</span></th>
+            <th data-sort="abnormal">异常<span class="arr">↕</span></th>
+            <th data-sort="total">合计<span class="arr">↕</span></th>
+            <th data-sort="recent">最近访问<span class="arr">↕</span></th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer class="foot">
+    数据来源：nginx 访问日志 → 增量入库（每 10 分钟）· 有效访问按「同访客同链接 30 分钟去重」统计 · 日界为北京时间 · 访客只保留 IP+UA 哈希，不存明文 IP
+  </footer>
+</main>
+
+<div class="scrim" id="scrim"></div>
+
+<aside class="drawer" id="drawer" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+  <div class="drawer-hd">
+    <button type="button" class="drawer-back" id="drawerBack" title="返回" aria-label="返回" hidden>‹</button>
+    <div class="drawer-ttl">
+      <h3 id="drawerTitle"></h3>
+      <div class="d-sub" id="drawerSub"></div>
+    </div>
+    <button type="button" class="drawer-close" id="drawerClose" title="关闭" aria-label="关闭">✕</button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+</aside>
+
+<!-- ===== 数据源：把下面 script 里的 JSON 换成你自己的即可（结构见 docs / stats-data.json），或改成 fetch('stats-data.json') ===== -->
+<script id="stats-data" type="application/json">__DATA__</script>
+
+<script>
+(function () {
+  'use strict';
+  var DATA = JSON.parse(document.getElementById('stats-data').textContent);
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  var VC = { valid: '#1E5AFF', repeat: '#F59E0B', bot: '#94A3B8', abnormal: '#EF4444' };
+  var VKEYS = ['valid', 'repeat', 'bot', 'abnormal'];
+  var VL = { valid: '有效访问', repeat: '重复访问', bot: '爬虫访问', abnormal: '异常访问' };
+  var VSHORT = { valid: '有效', repeat: '重复', bot: '爬虫', abnormal: '异常' };
+  var KL = { home: '首页', notes: '列表页', category: '栏目', post: '文章' };
+  var RL = { today: '今日', d7: '近 7 天', total: '累计' };
+  var REASON = {
+    session_30m: '30 分钟内同访客重复', http_404: '页面 404', http_410: '页面 410', http_5xx: '服务端 5xx',
+    self: '本机 / 服务器自身', no_ua: '缺少 UA', ip_range: '爬虫网段', ua: 'UA 命中爬虫 / 脚本', rate_60s: '60 秒内高频访问'
+  };
+  var REF = { direct: '直接访问', internal: '站内跳转', external: '外部链接', search: '搜索引擎', social: '社交', bot: '爬虫来源' };
+  var SITE = DATA.site || 'example.com';
+  var ORIGIN = 'https://' + SITE;
+  // 品牌名 / 标题 / logo 都从数据里的 site、logo 读取，换站不用改模板
+  document.title = SITE + ' · 链接访问统计看板';
+  var _bs = document.getElementById('brandSite'); if (_bs) _bs.textContent = SITE;
+  var _bl = document.getElementById('brandLogo');
+  if (_bl) _bl.textContent = DATA.logo || (SITE.replace(/[^a-zA-Z0-9]/g, '').slice(0, 2) || 'IP');
+
+  var state = { range: 'total', kind: 'all', sort: 'valid', dir: -1 };
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function pad(n) { return String(n).padStart(2, '0'); }
+  function bj(ts) {
+    if (!ts) return '';
+    var d = new Date(new Date(ts).getTime() + 8 * 3600e3);
+    return pad(d.getUTCMonth() + 1) + '-' + pad(d.getUTCDate()) + ' ' + pad(d.getUTCHours()) + ':' + pad(d.getUTCMinutes());
+  }
+  function sum(o) { return VKEYS.reduce(function (a, k) { return a + ((o && o[k]) || 0); }, 0); }
+  function rangeDays() {
+    if (state.range === 'today') return [DATA.today];
+    if (state.range === 'd7') return DATA.days.slice(-7);
+    return DATA.days;
+  }
+  function niceStep(raw) {
+    var p = Math.pow(10, Math.floor(Math.log10(Math.max(raw, 1e-9))));
+    var f = raw / p;
+    var nf = f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10;
+    return nf * p;
+  }
+
+  /* ---------- KPI ---------- */
+  function renderKpis() {
+    var s = DATA.summary[state.range] || {};
+    var tot = s.total || 0;
+    var pct = function (n) { return tot ? Math.round(n / tot * 100) + '%' : '0%'; };
+    function card(o) {
+      return '<div class="kpi' + (o.primary ? ' primary' : '') + (o.attr ? '' : ' static') + '"' +
+        (o.attr ? ' ' + o.attr + ' role="button" tabindex="0"' : '') + '>' +
+        '<div class="k-label"><i class="dot" style="background:' + o.color + '"></i>' + o.label + '</div>' +
+        '<div class="k-val">' + o.val + '</div>' +
+        '<div class="k-sub"><span>' + o.sub + '</span><span>' + (o.right || '') + '</span></div>' +
+        '</div>';
+    }
+    $('#kpis').innerHTML =
+      card({ label: '有效访问', val: s.valid || 0, color: '#fff', sub: '去重会话', right: '占 ' + pct(s.valid || 0), attr: 'data-open-verdict="valid"', primary: true }) +
+      card({ label: '独立访客', val: s.visitors || 0, color: '#12B76A', sub: 'IP+UA 去重', right: '' }) +
+      card({ label: '重复访问', val: s.repeat || 0, color: VC.repeat, sub: '30 分钟内复访', right: '占 ' + pct(s.repeat || 0), attr: 'data-open-verdict="repeat"' }) +
+      card({ label: '爬虫访问', val: s.bot || 0, color: VC.bot, sub: '搜索引擎抓取', right: '占 ' + pct(s.bot || 0), attr: 'data-open-verdict="bot"' }) +
+      card({ label: '异常访问', val: s.abnormal || 0, color: VC.abnormal, sub: '错误 / 自访问', right: '占 ' + pct(s.abnormal || 0), attr: 'data-open-verdict="abnormal"' });
+  }
+
+  /* ---------- 趋势图 ---------- */
+  var trendRaf = 0;
+  function scheduleTrend() { cancelAnimationFrame(trendRaf); trendRaf = requestAnimationFrame(drawTrend); }
+  function drawTrend() {
+    var svg = $('#trendSvg');
+    if (!svg) return;
+    var rect = svg.getBoundingClientRect();
+    var W = Math.max(280, Math.round(rect.width)), H = Math.max(150, Math.round(rect.height));
+    var L = 32, R = 6, T = 8, B = 24;
+    var pw = W - L - R, ph = H - T - B;
+    var days = DATA.days, n = days.length;
+    var gw = pw / n, bw = Math.max(6, Math.min(26, gw * 0.56));
+    var totals = days.map(function (d) { return sum(DATA.trend[d]); });
+    var max = Math.max(1, Math.max.apply(null, totals));
+    var step = niceStep(max / 4), top = step * 4;
+    var inRange = new Set(rangeDays());
+    var g = '';
+    for (var i = 0; i <= 4; i++) {
+      var gy = T + ph - ph * i / 4;
+      g += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + gy + '" y2="' + gy + '" stroke="' + (i === 0 ? '#D9E3F2' : '#EDF2F9') + '" stroke-width="1"/>';
+      g += '<text x="' + (L - 7) + '" y="' + (gy + 3.5) + '" text-anchor="end" font-size="10" fill="#9AA8BC">' + Math.round(step * i) + '</text>';
+    }
+    days.forEach(function (day, idx) {
+      var v = DATA.trend[day] || {};
+      var cx = L + gw * idx + gw / 2;
+      var x = L + gw * idx + (gw - bw) / 2;
+      var y = T + ph, bars = '';
+      VKEYS.forEach(function (k) {
+        var c = v[k] || 0; if (!c) return;
+        var h = c / top * ph;
+        bars += '<rect x="' + x.toFixed(1) + '" y="' + (y - h).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(h, 0.5).toFixed(1) + '" rx="' + Math.min(3, h / 2, bw / 2).toFixed(1) + '" fill="' + VC[k] + '"/>';
+        y -= h;
+      });
+      var label = (n > 10 && idx % 2 === 1) ? '' : day.slice(5);
+      g += '<g class="bar" data-day="' + day + '" style="opacity:' + (inRange.has(day) ? 1 : 0.3) + '">' +
+        '<rect x="' + (L + gw * idx).toFixed(1) + '" y="' + T + '" width="' + gw.toFixed(1) + '" height="' + ph + '" fill="transparent"/>' +
+        bars +
+        '<text x="' + cx.toFixed(1) + '" y="' + (H - 7) + '" text-anchor="middle" font-size="10.5" fill="#7C8AA0">' + label + '</text>' +
+        '</g>';
+    });
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    svg.innerHTML = g;
+  }
+  function bindTrend() {
+    var svg = $('#trendSvg'), box = $('#trendBox'), tip = $('#tip');
+    svg.addEventListener('mousemove', function (e) {
+      var t = e.target;
+      var gEl = t && t.closest ? t.closest('.bar') : null;
+      if (!gEl) { tip.classList.remove('show'); return; }
+      var day = gEl.getAttribute('data-day');
+      var v = DATA.trend[day] || {};
+      var total = sum(v);
+      var html = '<b>' + day + ' · 合计 ' + total + '</b>';
+      if (total) {
+        VKEYS.forEach(function (k) {
+          if (!v[k]) return;
+          html += '<div class="row"><span><i style="background:' + VC[k] + '"></i>' + VSHORT[k] + '</span><span>' + v[k] + '</span></div>';
+        });
+      } else {
+        html += '<div class="row"><span>无访问记录</span></div>';
+      }
+      tip.innerHTML = html;
+      var r = box.getBoundingClientRect();
+      var x = Math.min(Math.max(e.clientX - r.left, 76), r.width - 76);
+      var y = Math.max(e.clientY - r.top - 12, 6);
+      tip.style.left = x + 'px';
+      tip.style.top = y + 'px';
+      tip.classList.add('show');
+    });
+    svg.addEventListener('mouseleave', function () { tip.classList.remove('show'); });
+    svg.addEventListener('click', function (e) {
+      var t = e.target;
+      var gEl = t && t.closest ? t.closest('.bar') : null;
+      if (!gEl) return;
+      tip.classList.remove('show');
+      openView(dayView(gEl.getAttribute('data-day')));
+    });
+  }
+
+  /* ---------- 环形图 ---------- */
+  function renderDonut() {
+    var s = DATA.summary[state.range] || {};
+    var tot = sum(s);
+    var items = VKEYS.map(function (k) { return { k: k, v: s[k] || 0, c: VC[k], l: VL[k] }; });
+    var C = 2 * Math.PI * 64;
+    var off = 0, segs = '';
+    if (!tot) {
+      segs = '<circle cx="84" cy="84" r="64" fill="none" stroke="#EDF2FA" stroke-width="22"/>';
+    } else {
+      items.forEach(function (it) {
+        if (!it.v) return;
+        var len = C * it.v / tot;
+        var gap = Math.min(2.5, len * 0.25);
+        segs += '<circle class="seg" data-verdict="' + it.k + '" cx="84" cy="84" r="64" fill="none" stroke="' + it.c + '" stroke-width="22" stroke-dasharray="' + (len - gap).toFixed(2) + ' ' + (C - len + gap).toFixed(2) + '" stroke-dashoffset="' + (-off).toFixed(2) + '" transform="rotate(-90 84 84)"/>';
+        off += len;
+      });
+    }
+    $('#donut').innerHTML = '<svg viewBox="0 0 168 168" aria-label="判定构成">' + segs + '</svg>' +
+      '<div class="donut-center"><div><b>' + tot + '</b><small>' + RL[state.range] + '合计</small></div></div>';
+    $('#donutLegend').innerHTML = items.map(function (it) {
+      return '<li data-verdict="' + it.k + '"><i style="background:' + it.c + '"></i><span>' + it.l + '</span>' +
+        '<span class="n">' + it.v + '</span><span class="p">' + (tot ? Math.round(it.v / tot * 100) + '%' : '0%') + '</span></li>';
+    }).join('');
+  }
+
+  /* ---------- 明细表 ---------- */
+  function renderTable() {
+    var kinds = state.kind === 'all' ? null : state.kind === 'page' ? ['home', 'notes'] : [state.kind];
+    var rows = DATA.links.filter(function (L) { return !kinds || kinds.indexOf(L.kind) >= 0; }).map(function (L) {
+      var c = L.counts[state.range] || { valid: 0, repeat: 0, bot: 0, abnormal: 0, total: 0 };
+      var last = L.recent && L.recent[0] ? L.recent[0].ts : '';
+      return { L: L, c: c, last: last };
+    });
+    var key = state.sort, dir = state.dir;
+    rows.sort(function (a, b) {
+      var va, vb;
+      if (key === 'recent') { va = a.last ? Date.parse(a.last) : 0; vb = b.last ? Date.parse(b.last) : 0; }
+      else if (key === 'total') { va = a.c.total || 0; vb = b.c.total || 0; }
+      else { va = a.c[key] || 0; vb = b.c[key] || 0; }
+      if (va === vb) return (b.c.total || 0) - (a.c.total || 0);
+      return (va - vb) * dir;
+    });
+    var maxV = Math.max.apply(null, [1].concat(rows.map(function (r) { return r.c.valid || 0; })));
+    var zero = function (v) { return v ? '<span>' + v + '</span>' : '<span class="zero">0</span>'; };
+    $('#tbody').innerHTML = rows.length ? rows.map(function (r) {
+      var L = r.L, c = r.c;
+      return '<tr data-path="' + esc(L.path) + '" tabindex="0">' +
+        '<td class="t-main l"><div class="t-title" title="' + esc(L.fullTitle || L.title) + '">' + esc(L.title) + '</div><div class="t-path">' + esc(L.path) + '</div></td>' +
+        '<td class="t-kind l" data-label="类型"><span class="badge k-' + esc(L.kind) + '">' + (KL[L.kind] || esc(L.kind)) + '</span></td>' +
+        '<td data-label="有效"><div class="v-cell"><span>' + (c.valid || 0) + '</span><div class="cellbar"><i style="width:' + Math.round((c.valid || 0) / maxV * 100) + '%"></i></div></div></td>' +
+        '<td data-label="重复">' + zero(c.repeat) + '</td>' +
+        '<td data-label="爬虫">' + zero(c.bot) + '</td>' +
+        '<td data-label="异常">' + zero(c.abnormal) + '</td>' +
+        '<td data-label="合计"><b>' + (c.total || 0) + '</b></td>' +
+        '<td class="t-recent" data-label="最近访问"><span>' + (r.last ? bj(r.last) : '—') + '</span></td>' +
+        '</tr>';
+    }).join('') : '<tr><td colspan="8" class="empty">该分类下暂无数据</td></tr>';
+
+    $$('#tbl thead th[data-sort]').forEach(function (th) {
+      var on = th.getAttribute('data-sort') === state.sort;
+      th.classList.toggle('sorted', on);
+      var arr = th.querySelector('.arr');
+      if (arr) arr.textContent = on ? (state.dir === -1 ? '↓' : '↑') : '↕';
+    });
+  }
+
+  /* ---------- 抽屉视图 ---------- */
+  var currentBuilder = null, stack = [], drawerOpen = false;
+
+  function openView(builder) {
+    if (currentBuilder) stack.push(currentBuilder);
+    currentBuilder = builder;
+    renderCurrent();
+  }
+  function backView() {
+    if (!stack.length) return;
+    currentBuilder = stack.pop();
+    renderCurrent();
+  }
+  function renderCurrent() {
+    if (!currentBuilder) return;
+    var built = currentBuilder();
+    $('#drawerTitle').textContent = built.title || '';
+    $('#drawerSub').textContent = built.sub || '';
+    $('#drawerBody').innerHTML = built.html || '';
+    $('#drawerBody').scrollTop = 0;
+    $('#drawerBack').hidden = stack.length === 0;
+    drawerOpen = true;
+    $('#drawer').classList.add('open');
+    $('#drawer').setAttribute('aria-hidden', 'false');
+    $('#scrim').classList.add('show');
+    document.body.classList.add('lock');
+    if (built.mount) requestAnimationFrame(function () { built.mount(); });
+  }
+  function closeDrawer() {
+    drawerOpen = false;
+    stack = [];
+    currentBuilder = null;
+    $('#drawer').classList.remove('open');
+    $('#drawer').setAttribute('aria-hidden', 'true');
+    $('#scrim').classList.remove('show');
+    document.body.classList.remove('lock');
+  }
+
+  function linkView(path) {
+    return function () {
+      var L = null;
+      for (var i = 0; i < DATA.links.length; i++) if (DATA.links[i].path === path) { L = DATA.links[i]; break; }
+      if (!L) return { title: '未找到', sub: '', html: '<p class="note">该链接不在统计范围内。</p>' };
+      var c = L.counts[state.range] || {};
+      var url = ORIGIN + L.path;
+      var recent = L.recent || [];
+      var html =
+        '<div class="d-path"><span>' + esc(L.path) + '</span><button type="button" class="copy" data-copy="' + esc(L.path) + '">复制路径</button></div>' +
+        '<div class="d-actions">' +
+          '<a class="btn primary" href="' + esc(url) + '" target="_blank" rel="noopener">打开页面 ↗</a>' +
+          '<button type="button" class="btn ghost" data-preview="' + esc(url) + '">预览网页</button>' +
+        '</div>' +
+        '<div class="preview" id="previewWrap" hidden><iframe title="页面预览" sandbox="allow-same-origin allow-scripts allow-popups"></iframe></div>' +
+        '<div class="d-kpis">' +
+          '<div class="hl"><b>' + (c.valid || 0) + '</b><span>有效</span></div>' +
+          '<div><b>' + (c.repeat || 0) + '</b><span>重复</span></div>' +
+          '<div><b>' + (c.bot || 0) + '</b><span>爬虫</span></div>' +
+          '<div><b>' + (c.abnormal || 0) + '</b><span>异常</span></div>' +
+          '<div><b>' + (c.total || 0) + '</b><span>合计</span></div>' +
+        '</div>' +
+        '<h4 class="d-h">近 14 天趋势 <small>' + RL[state.range] + '口径</small></h4>' +
+        '<div class="mini-chart"><svg id="miniSvg" role="img" aria-label="该链接 14 天趋势"></svg></div>' +
+        '<h4 class="d-h">最近访问 <small>' + recent.length + ' 条</small></h4>' +
+        (recent.length ? '<ul class="visits">' + recent.map(function (r) {
+          return '<li>' +
+            '<span class="vt">' + bj(r.ts) + '</span>' +
+            '<span class="pill ' + esc(r.verdict) + '">' + (VSHORT[r.verdict] || esc(r.verdict)) + '</span>' +
+            '<span class="vr" title="' + esc((r.reason ? (REASON[r.reason] || r.reason) : '正常访问') + ' · ' + (REF[r.ref] || r.ref)) + '">' +
+              (r.reason ? esc(REASON[r.reason] || r.reason) : '正常访问') +
+              ' <small>· ' + esc(REF[r.ref] || r.ref) + ' · 访客 ' + esc(r.visitor) + '</small>' +
+            '</span>' +
+          '</li>';
+        }).join('') + '</ul>' : '<p class="note">暂无访问记录。</p>') +
+        '<p class="note">访客只保留 IP+UA 哈希前 6 位，不保存明文 IP；完整明细保存在服务器统计库。</p>';
+      return {
+        title: L.title,
+        sub: (KL[L.kind] || L.kind) + ' · 首次入库 ' + bj(L.firstSeen),
+        html: html,
+        mount: function () { drawMini($('#miniSvg'), L.daily); }
+      };
+    };
+  }
+
+  function dayView(day) {
+    return function () {
+      var t = DATA.trend[day] || {};
+      var rows = DATA.links.map(function (L) { return { L: L, c: L.daily[day] }; })
+        .filter(function (x) { return x.c && sum(x.c) > 0; })
+        .sort(function (a, b) { return sum(b.c) - sum(a.c); });
+      var html =
+        '<div class="d-kpis">' +
+          '<div class="hl"><b>' + (t.valid || 0) + '</b><span>有效</span></div>' +
+          '<div><b>' + (t.repeat || 0) + '</b><span>重复</span></div>' +
+          '<div><b>' + (t.bot || 0) + '</b><span>爬虫</span></div>' +
+          '<div><b>' + (t.abnormal || 0) + '</b><span>异常</span></div>' +
+          '<div><b>' + sum(t) + '</b><span>合计</span></div>' +
+        '</div>' +
+        '<h4 class="d-h">按链接分布 <small>' + rows.length + ' 个链接</small></h4>' +
+        (rows.length ? '<ul class="dlist">' + rows.map(function (x) {
+          return '<li data-path="' + esc(x.L.path) + '">' +
+            '<div class="t"><b>' + esc(x.L.title) + '</b><small>' + esc(x.L.path) + '</small></div>' +
+            '<div class="v">' + sum(x.c) + '<small>有效 ' + (x.c.valid || 0) + '</small></div>' +
+          '</li>';
+        }).join('') + '</ul>' : '<p class="note">当日没有访问记录。</p>');
+      return { title: day + ' 访问明细', sub: '北京时间日界 · 点击链接查看详情', html: html };
+    };
+  }
+
+  function verdictView(kind) {
+    return function () {
+      var rows = DATA.links.map(function (L) { return { L: L, v: (L.counts[state.range] || {})[kind] || 0 }; })
+        .filter(function (x) { return x.v > 0; })
+        .sort(function (a, b) { return b.v - a.v; });
+      var total = rows.reduce(function (a, b) { return a + b.v; }, 0);
+      var sub = RL[state.range] + ' · 共 ' + total + ' 次 · ' + rows.length + ' 个链接';
+      if (kind === 'valid') sub += ' · 独立访客 ' + ((DATA.summary[state.range] || {}).visitors || 0);
+      var html = rows.length ? '<ul class="dlist">' + rows.map(function (x) {
+        return '<li data-path="' + esc(x.L.path) + '">' +
+          '<div class="t"><b>' + esc(x.L.title) + '</b><small>' + esc(x.L.path) + '</small></div>' +
+          '<div class="v">' + x.v + '</div>' +
+        '</li>';
+      }).join('') + '</ul>' : '<p class="note">该范围内没有记录。</p>';
+      return { title: VL[kind] + ' · 链接分布', sub: sub, html: html };
+    };
+  }
+
+  /* ---------- 迷你趋势图 ---------- */
+  function drawMini(svg, daily) {
+    if (!svg) return;
+    var rect = svg.getBoundingClientRect();
+    var W = Math.max(220, Math.round(rect.width || 420)), H = Math.max(96, Math.round(rect.height || 112));
+    var days = DATA.days, n = days.length;
+    var L = 4, R = 4, T = 8, B = 18;
+    var pw = W - L - R, ph = H - T - B;
+    var gw = pw / n, bw = Math.max(4, Math.min(16, gw * 0.58));
+    var max = 1;
+    days.forEach(function (d) { var v = daily[d] || {}; max = Math.max(max, sum(v)); });
+    var step = niceStep(max / 3), top = Math.max(step * 3, max);
+    var g = '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + (T + ph) + '" y2="' + (T + ph) + '" stroke="#D9E3F2"/>';
+    days.forEach(function (day, idx) {
+      var v = daily[day] || {};
+      var x = L + gw * idx + (gw - bw) / 2;
+      var y = T + ph;
+      VKEYS.forEach(function (k) {
+        var c = v[k] || 0; if (!c) return;
+        var h = c / top * ph;
+        g += '<rect x="' + x.toFixed(1) + '" y="' + (y - h).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(h, 0.6).toFixed(1) + '" rx="1.5" fill="' + VC[k] + '"/>';
+        y -= h;
+      });
+      if (idx === 0 || idx === n - 1 || (idx % 3 === 0 && idx > 0 && n - 1 - idx > 1)) {
+        g += '<text x="' + (L + gw * idx + gw / 2).toFixed(1) + '" y="' + (H - 4) + '" text-anchor="middle" font-size="9.5" fill="#9AA8BC">' + day.slice(5) + '</text>';
+      }
+    });
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    svg.innerHTML = g;
+  }
+
+  /* ---------- 工具 ---------- */
+  function copyText(txt, btn) {
+    function done() {
+      var old = btn.textContent;
+      btn.textContent = '已复制';
+      setTimeout(function () { btn.textContent = old; }, 1200);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(done, function () { fallback(); });
+    } else { fallback(); }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = txt;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) { /* ignore */ }
+      ta.remove();
+      done();
+    }
+  }
+
+  /* ---------- 事件绑定 ---------- */
+  function renderAll() {
+    renderKpis();
+    scheduleTrend();
+    renderDonut();
+    renderTable();
+  }
+
+  $('#rangeSeg').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-range]');
+    if (!b) return;
+    state.range = b.getAttribute('data-range');
+    $$('#rangeSeg button').forEach(function (x) { x.classList.toggle('on', x === b); });
+    renderAll();
+    if (drawerOpen && currentBuilder) renderCurrent();
+  });
+
+  $('#kindChips').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-kind]');
+    if (!b) return;
+    state.kind = b.getAttribute('data-kind');
+    $$('#kindChips button').forEach(function (x) { x.classList.toggle('on', x === b); });
+    renderTable();
+  });
+
+  $('#tbl thead').addEventListener('click', function (e) {
+    var th = e.target.closest('th[data-sort]');
+    if (!th) return;
+    var k = th.getAttribute('data-sort');
+    if (state.sort === k) state.dir = -state.dir;
+    else { state.sort = k; state.dir = -1; }
+    renderTable();
+  });
+
+  $('#tbody').addEventListener('click', function (e) {
+    var tr = e.target.closest('tr[data-path]');
+    if (tr) openView(linkView(tr.getAttribute('data-path')));
+  });
+  $('#tbody').addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    var tr = e.target.closest('tr[data-path]');
+    if (tr) { e.preventDefault(); openView(linkView(tr.getAttribute('data-path'))); }
+  });
+
+  $('#kpis').addEventListener('click', function (e) {
+    var el = e.target.closest('[data-open-verdict]');
+    if (el) openView(verdictView(el.getAttribute('data-open-verdict')));
+  });
+  $('#kpis').addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    var el = e.target.closest('[data-open-verdict]');
+    if (el) { e.preventDefault(); openView(verdictView(el.getAttribute('data-open-verdict'))); }
+  });
+
+  $('#donut').addEventListener('click', function (e) {
+    var el = e.target.closest('[data-verdict]');
+    if (el) openView(verdictView(el.getAttribute('data-verdict')));
+  });
+  $('#donutLegend').addEventListener('click', function (e) {
+    var el = e.target.closest('[data-verdict]');
+    if (el) openView(verdictView(el.getAttribute('data-verdict')));
+  });
+
+  $('#drawerBody').addEventListener('click', function (e) {
+    var li = e.target.closest('[data-path]');
+    if (li) { openView(linkView(li.getAttribute('data-path'))); return; }
+    var pv = e.target.closest('[data-preview]');
+    if (pv) {
+      var wrap = $('#previewWrap');
+      var iframe = wrap.querySelector('iframe');
+      if (iframe.getAttribute('src')) {
+        iframe.removeAttribute('src');
+        wrap.hidden = true;
+        pv.textContent = '预览网页';
+      } else {
+        iframe.setAttribute('src', pv.getAttribute('data-preview'));
+        wrap.hidden = false;
+        pv.textContent = '收起预览';
+      }
+      return;
+    }
+    var cp = e.target.closest('[data-copy]');
+    if (cp) { copyText(cp.getAttribute('data-copy'), cp); return; }
+  });
+
+  $('#scrim').addEventListener('click', closeDrawer);
+  $('#drawerClose').addEventListener('click', closeDrawer);
+  $('#drawerBack').addEventListener('click', backView);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && drawerOpen) closeDrawer();
+  });
+
+  /* ---------- 启动 ---------- */
+  $('#trendLegend').innerHTML = VKEYS.map(function (k) {
+    return '<span><i style="background:' + VC[k] + '"></i>' + VSHORT[k] + '</span>';
+  }).join('');
+  $('#updatedAt').textContent = '数据更新于 ' + DATA.generatedAt;
+  bindTrend();
+  renderAll();
+  if ('ResizeObserver' in window) new ResizeObserver(scheduleTrend).observe($('#trendBox'));
+  else window.addEventListener('resize', scheduleTrend);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /stats/
+
+Sitemap: https://ip777.work/sitemap.xml
+Sitemap: https://ip777.work/notes/sitemap.xml

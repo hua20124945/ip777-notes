@@ -1,0 +1,1420 @@
+{
+ "site": "demo.example.com",
+ "logo": "DE",
+ "generatedAt": "2026-12-23 19:30",
+ "today": "2026-12-23",
+ "days": [
+  "2026-12-10",
+  "2026-12-11",
+  "2026-12-12",
+  "2026-12-13",
+  "2026-12-14",
+  "2026-12-15",
+  "2026-12-16",
+  "2026-12-17",
+  "2026-12-18",
+  "2026-12-19",
+  "2026-12-20",
+  "2026-12-21",
+  "2026-12-22",
+  "2026-12-23"
+ ],
+ "summary": {
+  "today": {
+   "valid": 25,
+   "repeat": 13,
+   "bot": 7,
+   "abnormal": 0,
+   "total": 45,
+   "visitors": 19
+  },
+  "d7": {
+   "valid": 155,
+   "repeat": 81,
+   "bot": 40,
+   "abnormal": 11,
+   "total": 287,
+   "visitors": 113
+  },
+  "total": {
+   "valid": 196,
+   "repeat": 99,
+   "bot": 45,
+   "abnormal": 14,
+   "total": 354,
+   "visitors": 157
+  }
+ },
+ "trend": {
+  "2026-12-10": {
+   "valid": 4,
+   "repeat": 2,
+   "bot": 0,
+   "abnormal": 0
+  },
+  "2026-12-11": {
+   "valid": 5,
+   "repeat": 3,
+   "bot": 1,
+   "abnormal": 0
+  },
+  "2026-12-12": {
+   "valid": 6,
+   "repeat": 3,
+   "bot": 1,
+   "abnormal": 0
+  },
+  "2026-12-13": {
+   "valid": 3,
+   "repeat": 2,
+   "bot": 0,
+   "abnormal": 0
+  },
+  "2026-12-14": {
+   "valid": 6,
+   "repeat": 2,
+   "bot": 1,
+   "abnormal": 2
+  },
+  "2026-12-15": {
+   "valid": 9,
+   "repeat": 2,
+   "bot": 1,
+   "abnormal": 1
+  },
+  "2026-12-16": {
+   "valid": 8,
+   "repeat": 4,
+   "bot": 1,
+   "abnormal": 0
+  },
+  "2026-12-17": {
+   "valid": 20,
+   "repeat": 10,
+   "bot": 5,
+   "abnormal": 3
+  },
+  "2026-12-18": {
+   "valid": 17,
+   "repeat": 9,
+   "bot": 3,
+   "abnormal": 0
+  },
+  "2026-12-19": {
+   "valid": 19,
+   "repeat": 11,
+   "bot": 5,
+   "abnormal": 0
+  },
+  "2026-12-20": {
+   "valid": 24,
+   "repeat": 12,
+   "bot": 6,
+   "abnormal": 2
+  },
+  "2026-12-21": {
+   "valid": 24,
+   "repeat": 12,
+   "bot": 6,
+   "abnormal": 6
+  },
+  "2026-12-22": {
+   "valid": 26,
+   "repeat": 14,
+   "bot": 8,
+   "abnormal": 0
+  },
+  "2026-12-23": {
+   "valid": 25,
+   "repeat": 13,
+   "bot": 7,
+   "abnormal": 0
+  }
+ },
+ "links": [
+  {
+   "path": "/",
+   "title": "首页",
+   "fullTitle": "demo.example.com 首页",
+   "kind": "home",
+   "firstSeen": "2026-12-10T02:00:00Z",
+   "daily": {
+    "2026-12-10": {
+     "valid": 2,
+     "repeat": 1,
+     "bot": 0,
+     "abnormal": 0
+    },
+    "2026-12-11": {
+     "valid": 3,
+     "repeat": 2,
+     "bot": 1,
+     "abnormal": 0
+    },
+    "2026-12-12": {
+     "valid": 3,
+     "repeat": 2,
+     "bot": 1,
+     "abnormal": 0
+    },
+    "2026-12-13": {
+     "valid": 2,
+     "repeat": 1,
+     "bot": 0,
+     "abnormal": 0
+    },
+    "2026-12-14": {
+     "valid": 3,
+     "repeat": 1,
+     "bot": 1,
+     "abnormal": 0
+    },
+    "2026-12-15": {
+     "valid": 4,
+     "repeat": 2,
+     "bot": 1,
+     "abnormal": 1
+    },
+    "2026-12-16": {
+     "valid": 4,
+     "repeat": 2,
+     "bot": 1,
+     "abnormal": 0
+    },
+    "2026-12-17": {
+     "valid": 8,
+     "repeat": 5,
+     "bot": 2,
+     "abnormal": 0
+    },
+    "2026-12-18": {
+     "valid": 6,
+     "repeat": 3,
+     "bot": 1,
+     "abnormal": 0
+    },
+    "2026-12-19": {
+     "valid": 9,
+     "repeat": 6,
+     "bot": 4,
+     "abnormal": 0
+    },
+    "2026-12-20": {
+     "valid": 12,
+     "repeat": 5,
+     "bot": 4,
+     "abnormal": 2
+    },
+    "2026-12-21": {
+     "valid": 12,
+     "repeat": 6,
+     "bot": 3,
+     "abnormal": 3
+    },
+    "2026-12-22": {
+     "valid": 11,
+     "repeat": 6,
+     "bot": 3,
+     "abnormal": 0
+    },
+    "2026-12-23": {
+     "valid": 9,
+     "repeat": 5,
+     "bot": 3,
+     "abnormal": 0
+    }
+   },
+   "recent": [
+    {
+     "ts": "2026-12-23T07:26:44Z",
+     "day": "2026-12-23",
+     "verdict": "valid",
+     "reason": "",
+     "ref": "search:bing",
+     "visitor": "589cab"
+    },
+    {
+     "ts": "2026-12-23T06:15:04Z",
+     "day": "2026-12-23",
+     "verdict": "valid",
+     "reason": "",
+     "ref": "direct",
+     "visitor": "1df82a"
+    },
+    {
+     "ts": "2026-12-23T01:52:13Z",
+     "day": "2026-12-23",
+     "verdict": "bot",
+     "reason": "ip_range",
+     "ref": "direct",
+     "visitor": "fbf54a"
+    },
+    {
+     "ts": "2026-12-22T21:43:36Z",
+     "day": "2026-12-23",
+     "verdict": "repeat",
+     "reason": "session_30m",
+     "ref": "direct",
+     "visitor": "b9d49f"
+    },
+    {
+     "ts": "2026-12-22T15:16:11Z",
+     "day": "2026-12-22",
+     "verdict": "repeat",
+     "reason": "session_30m",
+     "ref": "direct",
+     "visitor": "6b45df"
+    },
+    {
+     "ts": "2026-12-22T10:52:55Z",
+     "day": "2026-12-22",
+     "verdict": "valid",
+     "reason": "",
+     "ref": "direct",
+     "visitor": "6dfede"
+    },
+    {
+     "ts": "2026-12-22T00:42:08Z",
+     "day": "2026-12-22",
+     "verdict": "valid",
+     "reason": "",
+     "ref": "search:bing",
+     "visitor": "6439ed"
+    },
+    {
+     "ts": "2026-12-21T20:31:46Z",
+     "day": "2026-12-22",
+     "verdict": "valid",
+     "reason": "",
+     "ref": "search:google",
+     "visitor": "a6e7c6"
+    },
+    {
+     "ts": "2026-12-21T05:52:51Z",
+     "day": "2026-12-21",
+     "verdict": "bot",
+     "reason": "ip_range",
+     "ref": "direct",
+     "visitor": "5e52e2"
+    },
+    {
+     "ts": "2026-12-21T04:21:37Z",
+     "day": "2026-12-21",
+     "verdict": "repeat",
+     "reason": "session_30m",
+     "ref": "search:bing",
+     "visitor": "225f96"
+    },
+    {
+     "ts": "2026-12-21T02:37:53Z",
+     "day": "2026-12-21",
+     "verdict": "bot",
+     "reason": "ip_range",
+     "ref": "direct",
+     "visitor": "fc9d64"
+    },
+    {
+     "ts": "2026-12-21T01:35:13Z",
+     "day": "2026-12-21",
+     "verdict": "valid",
+     "reason": "",
+     "ref": "social",
+     "visitor": "5fcc2e"
+    }
+   ],
+   "counts": {
+    "today": {
+     "valid": 9,
+     "repeat": 5,
+     "bot": 3,
+     "abnormal": 0,
+     "total": 17
+    },
+    "d7": {
+     "valid": 67,
+     "repeat": 36,
+     "bot": 20,
+     "abnormal": 5,
+     "total": 128
+    },
+    "total": {
+     "valid": 88,
+     "repeat": 47,
+     "bot": 25,
+     "abnormal": 6,
+     "total": 166
+    }
+   }
+  },
+  {
+   "path": "/blog/",
+   "title": "博客",
+   "fullTitle": "博客 — demo.example.com",
+   "kind": "notes",
+   "firstSeen": "2026-12-10T02:00:00Z",
+   "daily": {
+    "2026-12-10": {
+     "valid": 1,
+     "repeat": 1,
+     "bot": 0,
+     "abnormal": 0
+    },
+    "2026-12-11": {
+     "valid": 1,
+     "repeat": 1,
+     "bot": 0,
+     "abnormal": 0
+    },
+    "2026-12-12": {
+     "valid": 2,
+     "repeat": 1,
+     "bot": 0,
+     "abnormal": 0
+    },
+    "2026-12-13": {
+     "valid": 1,
+     "repeat": 1,
+     "bot": 0,
+     "abnormal": 0
+    },
+    "2026-12-14": {
+     "valid": 2,
+     "repeat": 1,
+     "bot": 0,
+     "abnormal": 0
+    },
+    "2026-12-15": {
+     "valid": 2,
+     "repeat": 0,
+     "bot": 0,
+     "abnormal": 0
+    },
+    "2026-12-16": {
+     "valid": 2,
+     "repeat": 1,
+     "bot": 0,
+     "abnormal": 0
+    },
+    "2026-12-17": {
+     "valid": 4,
+     "repeat": 2,
+     "bot": 1,
+     "abnormal": 0
+    },
+    "2026-12-18": {
+     "valid": 4,
+     "repeat": 2,
+     "bot": 1,
+     "abnormal": 0
+    },
+    "2026-12-19": {
+     "valid": 3,
+     "repeat": 2,
+     "bot": 0,
+     "abnormal": 0
+    },
+    "2026-12-20": {
+     "valid": 4,
+     "repeat": 3,
+     "bot": 1,
+     "abnormal": 0
+    },
+    "2026-12-21": {
+     "valid": 4,
+     "repeat": 2,
+     "bot": 1,
+     "abnormal": 0
+    },
+    "2026-12-22": {
+     "valid": 5,
+     "repeat": 4,
+     "bot": 2,
+     "abnormal": 0
+    },
+    "2026-12-23": {
+     "valid": 6,
+     "repeat": 3,
+     "bot": 1,
+     "abnormal": 0
+    }
+   },
+   "recent": [
+    {
+     "ts": "2026-12-23T07:11:54Z",
+     "day": "2026-12-23",
+     "verdict": "repeat",
+     "reason": "session_30m",
+     "ref": "internal",
+     "visitor": "962311"
+    },
+    {
+     "ts": "2026-12-23T03:32:53Z",
+     "day": "2026-12-23",
+     "verdict": "valid",
+     "reason": "",
+     "ref": "search:bing",
+     "visitor": "90e674"
+    },
+    {
+     "ts": "2026-12-22T22:22:14Z",
+     "day": "2026-12-23",
+     "verdict": "bot",
+     "reason": "ip_range",
+     "ref": "direct",
+     "visitor": "7be045"
+    },
+    {
+     "ts": "2026-12-22T16:26:13Z",
+     "day": "2026-12-23",
+     "verdict": "bot",
+     "reason": "ip_range",
+     "ref": "internal",
+     "visitor": "35a2d4"
+    },
+    {
+     "ts": "2026-12-22T06:55:09Z",
+     "day": "2026-12-22",
+     "verdict": "bot",
+     "reason": "ua",
+     "ref": "direct",
+     "visitor": "5ce3a0"
+    },
+    {
+     "ts": "2026-12-22T06:27:48Z",
+     "day": "2026-12-22",
+     "verdict": "repeat",
+     "reason": "session_30m",
+     "ref": "search:google",
+     "visitor": "404268"
+    },
+    {
+     "ts": "2026-12-22T00:25:01Z",
+     "day": "2026-12-22",
+     "verdict": "valid",
+     "reason": "",
+     "ref": "external",
+     "visitor": "8c85f2"
+    },
+    {
+     "ts": "2026-12-21T13:48:56Z",
+     "day": "2026-12-21",
+     "verdict": "valid",
+     "reason": "",
+     "ref": "direct",
+     "visitor": "da642b"
+    },
+    {
+     "ts": "2026-12-21T05:19:24Z",
+     "day": "2026-12-21",
+     "verdict": "bot",
+     "reason": "ip_range",
+     "ref": "direct",
+     "visitor": "5644c9"
+    },
+    {
+     "ts": "2026-12-21T01:37:57Z",
+     "day": "2026-12-21",
+     "verdict": "bot",
+     "reason": "ip_range",
+     "ref": "internal",
+     "visitor": "c79001"
+    },
+    {
+     "ts": "2026-12-21T01:31:01Z",
+     "day": "2026-12-21",
+     "verdict": "valid",
+     "reason": "",
+     "ref": "internal",
+     "visitor": "be30b0"
+    },
+    {
+     "ts": "2026-12-21T01:13:50Z",
+     "day": "2026-12-21",
+     "verdict": "abnormal",
+     "reason": "http_404",
+     "ref": "direct",
+     "visitor": "b79ca4"
+    }
+   ],
+   "counts": {
+    "today": {
+     "valid": 6,
+     "repeat": 3,
+     "bot": 1,
+     "abnormal": 0,
+     "total": 10
+    },
+    "d7": {
+     "valid": 30,
+     "repeat": 18,
+     "bot": 7,
+     "abnormal": 0,
+     "total": 55
+    },
+    "total": {
+     "valid": 41,
+     "repeat": 24,
+     "bot": 7,
+     "abnormal": 0,
+     "total": 72
+    }
+   }
+  },
+  {
+   "path": "/blog/c/guide/",
+   "title": "入门指南",
+   "fullTitle": "入门指南 — demo.example.com",
+   "kind": "category",
+   "firstSeen": "2026-12-10T02:00:00Z",
+   "daily": {
+    "2026-12-10": {
+     "valid": 1,
+     "repeat": 0,
+     "bot": 0,
+     "abnormal": 0
+    },
+    "2026-12-11": {
+     "valid": 0,
+     "repeat": 0,
+     "bot": 0,
+     "abnormal": 0
+    },
+    "2026-12-12": {
+     "valid": 0,
+     "repeat": 0,
+     "bot": 0,
+     "abnormal": 0
+    },
+    "2026-12-13": {
+     "valid": 0,
+     "repeat": 0,
+     "bot": 0,
+     "abnormal": 0
+    },
+    "2026-12-14": {
+     "valid": 0,
+     "repeat": 0,
+     "bot": 0,
+     "abnormal": 2
+    },
+    "2026-12-15": {
+     "valid": 1,
+     "repeat": 0,
+     "bot": 0,
+     "abnormal": 0
+    },
+    "2026-12-16": {
+     "valid": 1,
+     "repeat": 0,
+     "bot": 0,
+     "abnormal": 0
+    },
+    "2026-12-17": {
+     "valid": 2,
+     "repeat": 1,
+     "bot": 1,
+     "abnormal": 1
+    },
+    "2026-12-18": {
+     "valid": 2,
+     "repeat": 1,
+     "bot": 0,
+     "abnormal": 0
+    },
+    "2026-12-19": {
+     "valid": 2,
+     "repeat": 1,
+     "bot": 0,
+     "abnormal": 0
+    },
+    "2026-12-20": {
+     "valid": 2,
+     "repeat": 1,
+     "bot": 1,
+     "abnormal": 0
+    },
+    "2026-12-21": {
+     "valid": 1,
+     "repeat": 1,
+     "bot": 0,
+     "abnormal": 2
+    },
+    "2026-12-22": {
+     "valid": 3,
+     "repeat": 1,
+     "bot": 1,
+     "abnormal": 0
+    },
+    "2026-12-23": {
+     "valid": 3,
+     "repeat": 1,
+     "bot": 1,
+     "abnormal": 0
+    }
+   },
+   "recent": [
+    {
+     "ts": "2026-12-23T09:48:20Z",
+     "day": "2026-12-23",
+     "verdict": "bot",
+     "reason": "ip_range",
+     "ref": "direct",
+     "visitor": "ec189a"
+    },
+    {
+     "ts": "2026-12-23T09:26:29Z",
+     "day": "2026-12-23",
+     "verdict": "repeat",
+     "reason": "session_30m",
+     "ref": "internal",
+     "visitor": "12e5da"
+    },
+    {
+     "ts": "2026-12-23T00:50:44Z",
+     "day": "2026-12-23",
+     "verdict": "repeat",
+     "reason": "session_30m",
+     "ref": "direct",
+     "visitor": "68aa62"
+    },
+    {
+     "ts": "2026-12-22T22:48:08Z",
+     "day": "2026-12-23",
+     "verdict": "repeat",
+     "reason": "session_30m",
+     "ref": "external",
+     "visitor": "42b6c2"
+    },
+    {
+     "ts": "2026-12-22T19:42:00Z",
+     "day": "2026-12-23",
+     "verdict": "bot",
+     "reason": "ua",
+     "ref": "direct",
+     "visitor": "b12d92"
+    },
+    {
+     "ts": "2026-12-22T15:04:43Z",
+     "day": "2026-12-22",
+     "verdict": "repeat",
+     "reason": "session_30m",
+     "ref": "direct",
+     "visitor": "d68272"
+    },
+    {
+     "ts": "2026-12-22T08:22:23Z",
+     "day": "2026-12-22",
+     "verdict": "valid",
+     "reason": "",
+     "ref": "internal",
+     "visitor": "9213c3"
+    },
+    {
+     "ts": "2026-12-22T01:19:35Z",
+     "day": "2026-12-22",
+     "verdict": "valid",
+     "reason": "",
+     "ref": "direct",
+     "visitor": "87f34a"
+    },
+    {
+     "ts": "2026-12-21T23:53:45Z",
+     "day": "2026-12-22",
+     "verdict": "valid",
+     "reason": "",
+     "ref": "external",
+     "visitor": "cdcf93"
+    },
+    {
+     "ts": "2026-12-21T18:43:07Z",
+     "day": "2026-12-22",
+     "verdict": "repeat",
+     "reason": "session_30m",
+     "ref": "direct",
+     "visitor": "c45576"
+    },
+    {
+     "ts": "2026-12-21T08:00:03Z",
+     "day": "2026-12-21",
+     "verdict": "valid",
+     "reason": "",
+     "ref": "direct",
+     "visitor": "cec247"
+    },
+    {
+     "ts": "2026-12-21T03:44:37Z",
+     "day": "2026-12-21",
+     "verdict": "repeat",
+     "reason": "session_30m",
+     "ref": "external",
+     "visitor": "36c34c"
+    }
+   ],
+   "counts": {
+    "today": {
+     "valid": 3,
+     "repeat": 1,
+     "bot": 1,
+     "abnormal": 0,
+     "total": 5
+    },
+    "d7": {
+     "valid": 15,
+     "repeat": 7,
+     "bot": 4,
+     "abnormal": 3,
+     "total": 29
+    },
+    "total": {
+     "valid": 18,
+     "repeat": 7,
+     "bot": 4,
+     "abnormal": 5,
+     "total": 34
+    }
+   }
+  },
+  {
+   "path": "/blog/c/ops/",
+   "title": "运维排坑",
+   "fullTitle": "运维排坑 — demo.example.com",
+   "kind": "category",
+   "firstSeen": "2026-12-12T02:00:00Z",
+   "daily": {
+    "2026-12-10": {
+     "valid": 0,
+     "repeat": 0,
+     "bot": 0,
+     "abnormal": 0
+    },
+    "2026-12-11": {
+     "valid": 0,
+     "repeat": 0,
+     "bot": 0,
+     "abnormal": 0
+    },
+    "2026-12-12": {
+     "valid": 0,
+     "repeat": 0,
+     "bot": 0,
+     "abnormal": 0
+    },
+    "2026-12-13": {
+     "valid": 0,
+     "repeat": 0,
+     "bot": 0,
+     "abnormal": 0
+    },
+    "2026-12-14": {
+     "valid": 0,
+     "repeat": 0,
+     "bot": 0,
+     "abnormal": 0
+    },
+    "2026-12-15": {
+     "valid": 0,
+     "repeat": 0,
+     "bot": 0,
+     "abnormal": 0
+    },
+    "2026-12-16": {
+     "valid": 0,
+     "repeat": 0,
+     "bot": 0,
+     "abnormal": 0
+    },
+    "2026-12-17": {
+     "valid": 1,
+     "repeat": 0,
+     "bot": 0,
+     "abnormal": 0
+    },
+    "2026-12-18": {
+     "valid": 1,
+     "repeat": 1,
+     "bot": 0,
+     "abnormal": 0
+    },
+    "2026-12-19": {
+     "valid": 1,
+     "repeat": 0,
+     "bot": 0,
+     "abnormal": 0
+    },
+    "2026-12-20": {
+     "valid": 2,
+     "repeat": 1,
+     "bot": 0,
+     "abnormal": 0
+    },
+    "2026-12-21": {
+     "valid": 2,
+     "repeat": 1,
+     "bot": 0,
+     "abnormal": 1
+    },
+    "2026-12-22": {
+     "valid": 2,
+     "repeat": 1,
+     "bot": 1,
+     "abnormal": 0
+    },
+    "2026-12-23": {
+     "valid": 1,
+     "repeat": 1,
+     "bot": 0,
+     "abnormal": 0
+    }
+   },
+   "recent": [
+    {
+     "ts": "2026-12-23T10:39:27Z",
+     "day": "2026-12-23",
+     "verdict": "valid",
+     "reason": "",
+     "ref": "direct",
+     "visitor": "eed230"
+    },
+    {
+     "ts": "2026-12-23T05:45:38Z",
+     "day": "2026-12-23",
+     "verdict": "bot",
+     "reason": "ua",
+     "ref": "direct",
+     "visitor": "a881d7"
+    },
+    {
+     "ts": "2026-12-23T02:42:22Z",
+     "day": "2026-12-23",
+     "verdict": "bot",
+     "reason": "ua",
+     "ref": "direct",
+     "visitor": "572886"
+    },
+    {
+     "ts": "2026-12-22T19:23:49Z",
+     "day": "2026-12-23",
+     "verdict": "repeat",
+     "reason": "session_30m",
+     "ref": "direct",
+     "visitor": "246abd"
+    },
+    {
+     "ts": "2026-12-22T09:33:23Z",
+     "day": "2026-12-22",
+     "verdict": "repeat",
+     "reason": "session_30m",
+     "ref": "direct",
+     "visitor": "d8744b"
+    },
+    {
+     "ts": "2026-12-22T06:32:47Z",
+     "day": "2026-12-22",
+     "verdict": "valid",
+     "reason": "",
+     "ref": "search:bing",
+     "visitor": "23c24b"
+    },
+    {
+     "ts": "2026-12-22T06:04:04Z",
+     "day": "2026-12-22",
+     "verdict": "bot",
+     "reason": "ua",
+     "ref": "direct",
+     "visitor": "4ea6f6"
+    },
+    {
+     "ts": "2026-12-21T21:21:45Z",
+     "day": "2026-12-22",
+     "verdict": "repeat",
+     "reason": "session_30m",
+     "ref": "direct",
+     "visitor": "fc6420"
+    },
+    {
+     "ts": "2026-12-21T20:40:40Z",
+     "day": "2026-12-22",
+     "verdict": "valid",
+     "reason": "",
+     "ref": "search:bing",
+     "visitor": "c9975f"
+    },
+    {
+     "ts": "2026-12-21T19:49:57Z",
+     "day": "2026-12-22",
+     "verdict": "valid",
+     "reason": "",
+     "ref": "direct",
+     "visitor": "9d5651"
+    },
+    {
+     "ts": "2026-12-21T09:06:53Z",
+     "day": "2026-12-21",
+     "verdict": "repeat",
+     "reason": "session_30m",
+     "ref": "direct",
+     "visitor": "3520d3"
+    },
+    {
+     "ts": "2026-12-21T09:01:08Z",
+     "day": "2026-12-21",
+     "verdict": "valid",
+     "reason": "",
+     "ref": "external",
+     "visitor": "a920a5"
+    }
+   ],
+   "counts": {
+    "today": {
+     "valid": 1,
+     "repeat": 1,
+     "bot": 0,
+     "abnormal": 0,
+     "total": 2
+    },
+    "d7": {
+     "valid": 10,
+     "repeat": 5,
+     "bot": 1,
+     "abnormal": 1,
+     "total": 17
+    },
+    "total": {
+     "valid": 10,
+     "repeat": 5,
+     "bot": 1,
+     "abnormal": 1,
+     "total": 17
+    }
+   }
+  },
+  {
+   "path": "/blog/p/demo-article-1/",
+   "title": "示例文章一：住宅 IP 怎么选",
+   "fullTitle": "示例文章一：住宅 IP 怎么选 — demo.example.com",
+   "kind": "post",
+   "firstSeen": "2026-12-11T02:00:00Z",
+   "daily": {
+    "2026-12-10": {
+     "valid": 0,
+     "repeat": 0,
+     "bot": 0,
+     "abnormal": 0
+    },
+    "2026-12-11": {
+     "valid": 1,
+     "repeat": 0,
+     "bot": 0,
+     "abnormal": 0
+    },
+    "2026-12-12": {
+     "valid": 1,
+     "repeat": 0,
+     "bot": 0,
+     "abnormal": 0
+    },
+    "2026-12-13": {
+     "valid": 0,
+     "repeat": 0,
+     "bot": 0,
+     "abnormal": 0
+    },
+    "2026-12-14": {
+     "valid": 1,
+     "repeat": 0,
+     "bot": 0,
+     "abnormal": 0
+    },
+    "2026-12-15": {
+     "valid": 1,
+     "repeat": 0,
+     "bot": 0,
+     "abnormal": 0
+    },
+    "2026-12-16": {
+     "valid": 1,
+     "repeat": 1,
+     "bot": 0,
+     "abnormal": 0
+    },
+    "2026-12-17": {
+     "valid": 3,
+     "repeat": 1,
+     "bot": 1,
+     "abnormal": 2
+    },
+    "2026-12-18": {
+     "valid": 2,
+     "repeat": 1,
+     "bot": 0,
+     "abnormal": 0
+    },
+    "2026-12-19": {
+     "valid": 3,
+     "repeat": 2,
+     "bot": 1,
+     "abnormal": 0
+    },
+    "2026-12-20": {
+     "valid": 2,
+     "repeat": 1,
+     "bot": 0,
+     "abnormal": 0
+    },
+    "2026-12-21": {
+     "valid": 3,
+     "repeat": 1,
+     "bot": 1,
+     "abnormal": 0
+    },
+    "2026-12-22": {
+     "valid": 3,
+     "repeat": 1,
+     "bot": 0,
+     "abnormal": 0
+    },
+    "2026-12-23": {
+     "valid": 3,
+     "repeat": 2,
+     "bot": 1,
+     "abnormal": 0
+    }
+   },
+   "recent": [
+    {
+     "ts": "2026-12-23T04:25:25Z",
+     "day": "2026-12-23",
+     "verdict": "valid",
+     "reason": "",
+     "ref": "direct",
+     "visitor": "fffa8c"
+    },
+    {
+     "ts": "2026-12-23T02:20:29Z",
+     "day": "2026-12-23",
+     "verdict": "bot",
+     "reason": "ua",
+     "ref": "direct",
+     "visitor": "60b2dd"
+    },
+    {
+     "ts": "2026-12-22T15:17:01Z",
+     "day": "2026-12-22",
+     "verdict": "repeat",
+     "reason": "session_30m",
+     "ref": "external",
+     "visitor": "9a72b4"
+    },
+    {
+     "ts": "2026-12-22T13:19:15Z",
+     "day": "2026-12-22",
+     "verdict": "bot",
+     "reason": "ip_range",
+     "ref": "direct",
+     "visitor": "63eb98"
+    },
+    {
+     "ts": "2026-12-22T08:26:47Z",
+     "day": "2026-12-22",
+     "verdict": "repeat",
+     "reason": "session_30m",
+     "ref": "social",
+     "visitor": "0d786e"
+    },
+    {
+     "ts": "2026-12-22T07:39:50Z",
+     "day": "2026-12-22",
+     "verdict": "bot",
+     "reason": "ip_range",
+     "ref": "direct",
+     "visitor": "27ab1b"
+    },
+    {
+     "ts": "2026-12-22T02:24:42Z",
+     "day": "2026-12-22",
+     "verdict": "valid",
+     "reason": "",
+     "ref": "external",
+     "visitor": "303db4"
+    },
+    {
+     "ts": "2026-12-22T00:39:03Z",
+     "day": "2026-12-22",
+     "verdict": "repeat",
+     "reason": "session_30m",
+     "ref": "direct",
+     "visitor": "c5ad23"
+    },
+    {
+     "ts": "2026-12-21T23:55:31Z",
+     "day": "2026-12-22",
+     "verdict": "bot",
+     "reason": "ip_range",
+     "ref": "direct",
+     "visitor": "4ea7a3"
+    },
+    {
+     "ts": "2026-12-21T17:54:24Z",
+     "day": "2026-12-22",
+     "verdict": "valid",
+     "reason": "",
+     "ref": "direct",
+     "visitor": "687440"
+    },
+    {
+     "ts": "2026-12-21T12:53:25Z",
+     "day": "2026-12-21",
+     "verdict": "valid",
+     "reason": "",
+     "ref": "internal",
+     "visitor": "3c2e0e"
+    },
+    {
+     "ts": "2026-12-21T02:39:34Z",
+     "day": "2026-12-21",
+     "verdict": "repeat",
+     "reason": "session_30m",
+     "ref": "direct",
+     "visitor": "751719"
+    }
+   ],
+   "counts": {
+    "today": {
+     "valid": 3,
+     "repeat": 2,
+     "bot": 1,
+     "abnormal": 0,
+     "total": 6
+    },
+    "d7": {
+     "valid": 19,
+     "repeat": 9,
+     "bot": 4,
+     "abnormal": 2,
+     "total": 34
+    },
+    "total": {
+     "valid": 24,
+     "repeat": 10,
+     "bot": 4,
+     "abnormal": 2,
+     "total": 40
+    }
+   }
+  },
+  {
+   "path": "/blog/p/demo-article-2/",
+   "title": "示例文章二：多账号环境隔离",
+   "fullTitle": "示例文章二：多账号环境隔离 — demo.example.com",
+   "kind": "post",
+   "firstSeen": "2026-12-15T02:00:00Z",
+   "daily": {
+    "2026-12-10": {
+     "valid": 0,
+     "repeat": 0,
+     "bot": 0,
+     "abnormal": 0
+    },
+    "2026-12-11": {
+     "valid": 0,
+     "repeat": 0,
+     "bot": 0,
+     "abnormal": 0
+    },
+    "2026-12-12": {
+     "valid": 0,
+     "repeat": 0,
+     "bot": 0,
+     "abnormal": 0
+    },
+    "2026-12-13": {
+     "valid": 0,
+     "repeat": 0,
+     "bot": 0,
+     "abnormal": 0
+    },
+    "2026-12-14": {
+     "valid": 0,
+     "repeat": 0,
+     "bot": 0,
+     "abnormal": 0
+    },
+    "2026-12-15": {
+     "valid": 1,
+     "repeat": 0,
+     "bot": 0,
+     "abnormal": 0
+    },
+    "2026-12-16": {
+     "valid": 0,
+     "repeat": 0,
+     "bot": 0,
+     "abnormal": 0
+    },
+    "2026-12-17": {
+     "valid": 2,
+     "repeat": 1,
+     "bot": 0,
+     "abnormal": 0
+    },
+    "2026-12-18": {
+     "valid": 2,
+     "repeat": 1,
+     "bot": 1,
+     "abnormal": 0
+    },
+    "2026-12-19": {
+     "valid": 1,
+     "repeat": 0,
+     "bot": 0,
+     "abnormal": 0
+    },
+    "2026-12-20": {
+     "valid": 2,
+     "repeat": 1,
+     "bot": 0,
+     "abnormal": 0
+    },
+    "2026-12-21": {
+     "valid": 2,
+     "repeat": 1,
+     "bot": 1,
+     "abnormal": 0
+    },
+    "2026-12-22": {
+     "valid": 2,
+     "repeat": 1,
+     "bot": 1,
+     "abnormal": 0
+    },
+    "2026-12-23": {
+     "valid": 3,
+     "repeat": 1,
+     "bot": 1,
+     "abnormal": 0
+    }
+   },
+   "recent": [
+    {
+     "ts": "2026-12-23T08:43:02Z",
+     "day": "2026-12-23",
+     "verdict": "valid",
+     "reason": "",
+     "ref": "direct",
+     "visitor": "00394a"
+    },
+    {
+     "ts": "2026-12-22T14:05:23Z",
+     "day": "2026-12-22",
+     "verdict": "valid",
+     "reason": "",
+     "ref": "direct",
+     "visitor": "0b0e69"
+    },
+    {
+     "ts": "2026-12-22T11:27:35Z",
+     "day": "2026-12-22",
+     "verdict": "valid",
+     "reason": "",
+     "ref": "direct",
+     "visitor": "189cf6"
+    },
+    {
+     "ts": "2026-12-22T02:44:35Z",
+     "day": "2026-12-22",
+     "verdict": "valid",
+     "reason": "",
+     "ref": "direct",
+     "visitor": "35fe01"
+    },
+    {
+     "ts": "2026-12-21T18:07:55Z",
+     "day": "2026-12-22",
+     "verdict": "repeat",
+     "reason": "session_30m",
+     "ref": "social",
+     "visitor": "14c827"
+    },
+    {
+     "ts": "2026-12-21T15:30:51Z",
+     "day": "2026-12-21",
+     "verdict": "valid",
+     "reason": "",
+     "ref": "external",
+     "visitor": "ba2d6a"
+    },
+    {
+     "ts": "2026-12-21T14:07:09Z",
+     "day": "2026-12-21",
+     "verdict": "repeat",
+     "reason": "session_30m",
+     "ref": "direct",
+     "visitor": "073844"
+    },
+    {
+     "ts": "2026-12-21T13:20:37Z",
+     "day": "2026-12-21",
+     "verdict": "valid",
+     "reason": "",
+     "ref": "search:bing",
+     "visitor": "7fb333"
+    },
+    {
+     "ts": "2026-12-21T12:39:10Z",
+     "day": "2026-12-21",
+     "verdict": "repeat",
+     "reason": "session_30m",
+     "ref": "external",
+     "visitor": "112a48"
+    },
+    {
+     "ts": "2026-12-21T12:27:29Z",
+     "day": "2026-12-21",
+     "verdict": "bot",
+     "reason": "ip_range",
+     "ref": "direct",
+     "visitor": "b7a346"
+    },
+    {
+     "ts": "2026-12-21T10:07:37Z",
+     "day": "2026-12-21",
+     "verdict": "repeat",
+     "reason": "session_30m",
+     "ref": "internal",
+     "visitor": "4bfc08"
+    },
+    {
+     "ts": "2026-12-21T00:18:02Z",
+     "day": "2026-12-21",
+     "verdict": "valid",
+     "reason": "",
+     "ref": "search:bing",
+     "visitor": "c9e430"
+    }
+   ],
+   "counts": {
+    "today": {
+     "valid": 3,
+     "repeat": 1,
+     "bot": 1,
+     "abnormal": 0,
+     "total": 5
+    },
+    "d7": {
+     "valid": 14,
+     "repeat": 6,
+     "bot": 4,
+     "abnormal": 0,
+     "total": 24
+    },
+    "total": {
+     "valid": 15,
+     "repeat": 6,
+     "bot": 4,
+     "abnormal": 0,
+     "total": 25
+    }
+   }
+  }
+ ]
+}

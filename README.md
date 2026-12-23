@@ -1,8 +1,8 @@
 # IP777 Notes · 跨境网络笔记
 
-**一个零依赖的 Python 静态内容站生成器，外加一套持续更新的住宅 IP / 多账号环境实战笔记。**
+**一个零依赖的 Python 静态内容站生成器，外加一套持续更新的住宅 IP / 多账号环境实战笔记、一个单文件主站落地页和一个访问统计看板。**
 
-一篇文章 = 一个 JSON 文件，跑一条命令生成整站：首页、分类页、文章页、sitemap、RSS、404、内链、结构化数据、默认配图。自带文章校验、按日期排期发布、每日定时上线、搜索引擎自动推送（IndexNow / 百度 API）和基于 nginx 日志的访问统计。
+一篇文章 = 一个 JSON 文件，跑一条命令生成整站：首页、分类页、文章页、sitemap、RSS、404、内链、结构化数据、默认配图。自带文章校验、按日期排期发布、每日定时上线、搜索引擎自动推送（IndexNow / 百度 API）和基于 nginx 日志的访问统计与可视化看板。
 
 **在线站点**：<https://ip777.work/notes/> · **License**：[MIT](LICENSE)（代码）· **Python** 3.9+ · **第三方依赖** 0
 
@@ -12,12 +12,14 @@
 
 ## 一、这是什么
 
-仓库里有两样东西，可以分开用：
+仓库里有四样东西，可以分开用：
 
 | 部分 | 位置 | 说明 |
 |---|---|---|
 | 静态站点生成器 | `build.py` `templates/` `assets/` | 纯标准库，无第三方包；输入 `data/`，输出 `docs/` |
 | 原创内容 | `data/posts/*.json` | 住宅 IP、跨境电商多账号、指纹浏览器、防关联方向，每篇含正文 / FAQ / 标签 / 内链 / 配图 |
+| 主站落地页 | `landing/` | `https://ip777.work` 首页源码：单文件 HTML + 二维码 + robots / sitemap + 脱敏 nginx 配置示例 |
+| 访问统计看板 | `dashboard/` | 手写 SVG 的单文件看板：KPI / 趋势 / 构成 / 链接明细 / 详情抽屉；`build.py` 注入数据，`sample-data.json` 示例数据 |
 
 站点本身是**自托管**的：`docs/` 通过 rsync 同步到自己的服务器 `https://ip777.work/notes/`（GitHub 只做源码仓库与内容源，GitHub Pages 可选但默认关闭）。
 
@@ -30,7 +32,9 @@
 - **内链自动化**：相关阅读、上下篇、分类聚合、面包屑、带 UTM 的联系卡 CTA
 - **文章默认配图**：每篇文章页自动带一张 IP 检测示例图，也支持单篇 `image` 覆盖和正文 `![图注](assets/x.png)` 插图
 - **定时发布与推送**：服务器每日 cron 拉代码 → 构建 → 同步 → 只把 sitemap 里**新增**的 URL 推给 IndexNow（Bing / Yandex）与百度普通收录 API，状态持久化、不重复推
-- **访问统计**：`visit_stats.py` 解析 nginx 日志 → SQLite → 有效 / 重复 / 爬虫 / 异常四类判定 → Markdown 报表，可配看板
+- **访问统计**：`visit_stats.py` 解析 nginx 日志 → SQLite → 有效 / 重复 / 爬虫 / 异常四类判定 → Markdown 报表
+- **可视化看板**：`dashboard/` 零依赖单文件看板（手写 SVG 图表 + 详情抽屉 + 响应式），`python build.py` 把统计 JSON 注入模板即可；带示例数据与预览图
+- **落地页模板**：`landing/index.html` 单文件首页（内联 CSS / JS / 图标，无外部依赖）+ `nginx.conf.example`，可直接改成自己的业务落地页
 - **占位即配置**：站点名、描述、分类、联系方式、微信二维码、统计条全在 `data/site.json` 与 `assets/`，改完重构建即可复用给别的站
 
 ## 三、目录结构
@@ -55,6 +59,8 @@ ip777-notes/
 ├── visit_stats.py           # nginx 日志 → SQLite → 访问统计报表
 ├── stats.py                 # 发布进度 / 推送状态 / 收录入口统计
 ├── publish.py               # 可选：一键建仓库并推 GitHub Pages
+├── landing/                 # 主站落地页：index.html / robots.txt / sitemap.xml / 二维码 / nginx.conf.example
+├── dashboard/               # 访问统计看板：template.html / build.py / refresh.py / sample-data.json / 示例预览图
 ├── PLAN.md                  # 内容发布规划（频率、账号数、选题池、红线）
 ├── WRITING.md               # 写作规范（字段、字数、红线、配图规则）
 └── VISIT_STATS.md           # 访问统计设计（数据结构、判定口径、展示）
@@ -145,20 +151,39 @@ python visit_stats.py report --db /opt/ip777-stats/stats.db --link my-new-post
 
 判定按顺序命中：非 GET / 非本站 Host / 非白名单路径忽略 → 4xx/5xx、本机 IP、空 UA 记异常 → 爬虫网段与 UA 记爬虫 → 同 IP 60 秒内 ≥30 条记异常（防刷）→ 同访客 30 分钟内已有一条有效访问记重复 → 其余记有效。访客只存 IP+UA 的哈希，不存明文 IP；日界按北京时间。完整设计见 [`VISIT_STATS.md`](VISIT_STATS.md)。
 
-## 九、关键词与适用场景
+### 可视化看板
+
+```bash
+cd dashboard
+python build.py                        # 示例数据 → dashboard.html，直接双击打开
+python build.py stats-data.json        # 用真实导出数据
+IP777_HOST=203.0.113.10 IP777_SSH_PASS=*** python refresh.py -o dashboard.html   # SSH 拉实时库并重建（需 paramiko）
+```
+
+看板是单文件 HTML：KPI 卡片、每日趋势堆叠柱状图、判定构成环形图、链接明细表，点柱子 / 扇区 / 行会拉出详情抽屉；数据内嵌在 `<script id="stats-data">` 里，不依赖图表库和外部资源。品牌名、标题、logo 都从数据的 `site`、`logo` 读取，换站不用改模板。线上实例加了 HTTP Basic 鉴权并屏蔽搜索引擎收录（`/stats/`），数据 JSON 结构与部署细节见 [`dashboard/README.md`](dashboard/README.md)。
+
+![访问统计看板（示例数据）](dashboard/dashboard-sample.png)
+
+## 九、主站落地页
+
+`landing/` 是 `https://ip777.work` 首页的源码：一个 `index.html` 装下全部样式、脚本、SVG 图标，只额外引用一张微信二维码，不接第三方统计、不依赖外部 CDN。配套的 `landing/nginx.conf.example` 是脱敏后的 nginx 配置（80 跳 HTTPS、443 证书、gzip、缓存、裸 IP server），域名和 IP 已替换为示例值，改成自己的即可用。详见 [`landing/README.md`](landing/README.md)。
+
+## 十、关键词与适用场景
 
 - **想要一个轻量静态博客 / 内容站**：不用 Hexo / Hugo / Next，纯 Python 标准库，拷走 `build.py` + `templates/` 就能用
 - **做 SEO 内容矩阵**：每篇独立 URL、独立 meta、FAQ 结构化数据、sitemap + RSS、死链检查、按日期排期
+- **想要一个能直接打开的访问统计看板**：纯前端单文件、手写 SVG、无图表库，喂一份 JSON 就能用
+- **需要一个无依赖的服务落地页**：单文件 HTML + nginx 示例配置
 - **跨境 / 住宅 IP / 多账号运营方向的内容参考**：24 篇原创笔记，覆盖选型、场景、运维排坑
-- 关键词：`static site generator` `python ssg` `zero dependency` `seo` `sitemap` `rss` `indexnow` `baidu seo` `residential ip` `住宅IP` `跨境电商` `多账号防关联` `指纹浏览器` `亚马逊` `TikTok Shop` `独立站`
+- 关键词：`static site generator` `python ssg` `zero dependency` `seo` `sitemap` `rss` `indexnow` `baidu seo` `residential ip` `住宅IP` `跨境电商` `多账号防关联` `指纹浏览器` `亚马逊` `TikTok Shop` `独立站` `nginx log analytics` `访问统计看板` `landing page`
 
-## 十、合规与边界
+## 十一、合规与边界
 
 内容只讲跨境店铺和海外平台运营场景，不涉及境内监管相关表述；不写广告法极限词、不承诺收益、不教绕过平台风控或伪造身份；不搬运、不堆关键词。项目不接表单、不埋第三方统计，所有资源自托管，不依赖国外 CDN。
 
-## 十一、许可
+## 十二、许可
 
-- 代码（`build.py`、各 `*.py`、`templates/`、`assets/*.css|js`）—— [MIT](LICENSE)
+- 代码（`build.py`、各 `*.py`、`templates/`、`assets/*.css|js`、`landing/index.html` 与 `nginx.conf.example`、`dashboard/` 模板与脚本）—— [MIT](LICENSE)
 - 文章内容（`data/posts/`、`docs/p/`）—— CC BY-NC-SA 4.0，转载请注明出处 `ip777.work`，禁止商用
 - 文中涉及的平台名称与操作均属经验分享，不构成任何收益或效果承诺
 
@@ -170,4 +195,6 @@ python visit_stats.py report --db /opt/ip777-stats/stats.db --link my-new-post
 - `--strict` validation: required fields, unique slugs, categories, dates, title / description length, body length, broken internal links
 - Drafts and scheduled posts (`draft`, future `date`), automatic daily publish via cron, incremental URL submission to IndexNow and Baidu's indexing API
 - Built-in nginx log analytics: `visit_stats.py` classifies traffic into valid / duplicate / bot / abnormal and outputs Markdown reports
+- `dashboard/`: a zero-dependency single-file analytics dashboard (hand-written SVG charts, drill-down drawer, responsive) fed by a plain JSON export, with sample data and preview
+- `landing/`: the single-file landing page powering the main site, plus a sanitized `nginx.conf.example`
 - Live demo: <https://ip777.work/notes/> · Code under MIT, articles under CC BY-NC-SA 4.0

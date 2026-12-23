@@ -15,6 +15,9 @@ env/
 
 # 本地产物 / 临时文件
 outputs/
+dashboard/dashboard.html
+dashboard/stats-data.json
+dashboard/*-dashboard.html
 *.bak
 *.orig
 *.tmp
