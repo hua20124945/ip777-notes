@@ -24,12 +24,26 @@ except ImportError:
     print("缺少 paramiko，请先安装：pip install paramiko")
     sys.exit(1)
 
+import os
+
 ROOT = Path(__file__).resolve().parent
 DOCS = ROOT / "docs"
-HOST = "189.24.64.225"
-USER = "root"
-PWD = "CHANGE_ME"
-REMOTE = "/var/www/ip777.work/notes"
+HOST = os.environ.get("IP777_HOST", "189.24.64.225")
+USER = os.environ.get("IP777_USER", "root")
+REMOTE = os.environ.get("IP777_REMOTE", "/var/www/ip777.work/notes")
+
+
+def ssh_password() -> str:
+    """SSH 密码从环境变量 IP777_SSH_PASS 读取；未设置时读仓库根目录（已 gitignore）的 .ssh_pass 文件。"""
+    pwd = os.environ.get("IP777_SSH_PASS", "").strip()
+    if not pwd:
+        f = ROOT / ".ssh_pass"
+        if f.exists():
+            pwd = f.read_text(encoding="utf-8").strip()
+    if not pwd:
+        print("缺少 SSH 密码：设置环境变量 IP777_SSH_PASS，或在仓库根目录放 .ssh_pass 文件（一行密码）")
+        sys.exit(1)
+    return pwd
 
 
 def ensure_dir(sftp, path: str) -> None:
@@ -71,7 +85,7 @@ def main() -> None:
 
     c = paramiko.SSHClient()
     c.set_missing_host_key_policy(paramiko.AutoAddPolicy())
-    c.connect(HOST, username=USER, password=PWD, timeout=25, banner_timeout=25, auth_timeout=25)
+    c.connect(HOST, username=USER, password=ssh_password(), timeout=25, banner_timeout=25, auth_timeout=25)
     try:
         sftp = c.open_sftp()
         ensure_dir(sftp, REMOTE)

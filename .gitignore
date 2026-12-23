@@ -1,6 +1,32 @@
+# 本地凭据 / 环境文件（绝不要提交）
+.ssh_pass
+.env
+.env.*
+*.pem
+*.key
+*.local
+
+# Python
 __pycache__/
-*.pyc
-*.bak
+*.py[cod]
+.venv/
+venv/
+env/
+
+# 本地产物 / 临时文件
 outputs/
+*.bak
+*.orig
+*.tmp
+*.swp
+*.swo
+*.log
+*.db
+*.sqlite
+*.sqlite3
+
+# 编辑器 / 系统
+.idea/
+.vscode/
 .DS_Store
 Thumbs.db

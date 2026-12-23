@@ -10,6 +10,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 import glob
 import json
 from datetime import date, datetime
@@ -17,7 +18,19 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 OUT_DEFAULT = ROOT.parent / "outputs" / "ip777-stats.md"
-HOST, USER, PWD = "189.24.64.225", "root", "CHANGE_ME"
+HOST = os.environ.get("IP777_HOST", "189.24.64.225")
+USER = os.environ.get("IP777_USER", "root")
+
+
+def ssh_password() -> str:
+    pwd = os.environ.get("IP777_SSH_PASS", "").strip()
+    if not pwd:
+        f = ROOT / ".ssh_pass"
+        if f.exists():
+            pwd = f.read_text(encoding="utf-8").strip()
+    if not pwd:
+        raise SystemExit("缺少 SSH 密码：设置环境变量 IP777_SSH_PASS，或在仓库根目录放 .ssh_pass 文件")
+    return pwd
 SITE = "https://ip777.work"
 NOTES = SITE + "/notes"
 
@@ -45,7 +58,7 @@ def remote_state():
     try:
         c = paramiko.SSHClient()
         c.set_missing_host_key_policy(paramiko.AutoAddPolicy())
-        c.connect(HOST, 22, USER, PWD, timeout=15)
+        c.connect(HOST, 22, USER, ssh_password(), timeout=15)
         s = c.open_sftp()
         with s.open("/opt/ip777-auto-state/state.json") as fh:
             st = json.loads(fh.read().decode("utf-8"))

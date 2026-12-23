@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""publish.py —— 一条命令把 ip777-pages 推到 GitHub Pages（零依赖，标准库）
+"""publish.py —— 一条命令把 ip777-notes 推到 GitHub Pages（零依赖，标准库）
 
 用法：
     python publish.py --user <GitHub用户名> --token <PAT>
     python publish.py --user <GitHub用户名> --token <PAT> --domain pages.ip777.work
-    python publish.py --user <GitHub用户名> --org <组织名> --repo ip777-pages --token <PAT>
+    python publish.py --user <GitHub用户名> --org <组织名> --repo ip777-notes --token <PAT>
 
 PAT 需要 repo 权限（classic PAT 勾 repo；fine-grained PAT 给目标仓库 Repository permissions: Contents=Read and write, Pages=Read and write, Administration=Read and write）。
 也可以不传 --token，改用环境变量 GITHUB_TOKEN。
@@ -46,7 +46,7 @@ def api(method: str, path: str, token: str, data: dict | None = None) -> tuple[i
             "Authorization": f"Bearer {token}",
             "Accept": "application/vnd.github+json",
             "X-GitHub-Api-Version": "2022-11-28",
-            "User-Agent": "ip777-pages-publish",
+            "User-Agent": "ip777-notes-publish",
             "Content-Type": "application/json",
         },
     )
@@ -157,9 +157,9 @@ def enable_pages(owner: str, repo: str, token: str, domain: str) -> None:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="把 ip777-pages 推到 GitHub Pages")
+    ap = argparse.ArgumentParser(description="把 ip777-notes 推到 GitHub Pages")
     ap.add_argument("--user", required=True, help="GitHub 用户名")
-    ap.add_argument("--repo", default="ip777-pages", help="仓库名，默认 ip777-pages")
+    ap.add_argument("--repo", default="ip777-notes", help="仓库名，默认 ip777-notes")
     ap.add_argument("--org", default="", help="要建在组织下就填组织名")
     ap.add_argument("--domain", default="", help="自定义域名，如 pages.ip777.work（不填则用项目页地址）")
     ap.add_argument("--token", default=os.environ.get("GITHUB_TOKEN", ""), help="Personal Access Token（或环境变量 GITHUB_TOKEN）")
